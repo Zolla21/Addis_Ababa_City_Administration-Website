@@ -71,8 +71,45 @@ The main objectives of the platform are to:
 
 ---
 
+# 🏗️ System Architecture
 
-# Main project structure
+The platform is a full-stack web application built with the Next.js App Router. Public pages and the administration dashboard are rendered by the Next.js application. Route handlers provide the JSON API, and Prisma connects the server-side application to PostgreSQL.
+
+```mermaid
+flowchart TB
+    Citizen[Citizens and visitors]
+    Staff[Authorized administration staff]
+    UI[Next.js App Router<br/>Public site and dashboard]
+    Components[Reusable React components<br/>Navigation, forms, sections]
+    API[Next.js Route Handlers<br/>REST-style JSON endpoints]
+    Auth[Authentication and permissions<br/>HttpOnly session cookie]
+    Prisma[Prisma Client<br/>PostgreSQL adapter]
+    DB[(PostgreSQL database)]
+    Mail[Resend email service<br/>Password reset]
+
+    Citizen --> UI
+    Staff --> UI
+    UI --> Components
+    Components --> API
+    API --> Auth
+    Auth --> Prisma
+    API --> Prisma
+    Prisma --> DB
+    API -. password reset email .-> Mail
+```
+
+## Application layers
+
+| Layer | Responsibilities | Main locations |
+| --- | --- | --- |
+| User interface | Public information pages, service request forms, multilingual content, and staff dashboard | `app/`, `components/` |
+| API | Public content/search endpoints and authenticated management endpoints for services, projects, news, reports, users, and contact messages | `app/api/` |
+| Authentication and authorization | Password verification, database-backed sessions, session cookies, and role-based permission checks | `lib/auth.ts`, `lib/permissions.ts` |
+| Data access | Prisma Client configured with the PostgreSQL adapter | `src/lib/prisma.ts`, `src/generated/` |
+| Database | Persistent records and schema migrations | `prisma/schema.prisma`, `prisma/migrations/` |
+| Email | Password-reset email delivery | `app/api/forgot-password/route.ts` |
+
+## Main project structure
 
 ```text
 app/
