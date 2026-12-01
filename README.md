@@ -19,12 +19,6 @@
 
 Set the administrator details directly in your local `.env` file. The seed command hashes the password before storing it in the database:
 
-```env
-ADMIN_NAME="System Administrator"
-ADMIN_EMAIL="admin@addisababa.gov.et"
-ADMIN_PASSWORD="replace-with-a-unique-password-of-at-least-12-characters"
-# Optional
-ADMIN_PHONE=""
 ```
 
 Set a unique password of at least 12 characters in `.env`, then run:
