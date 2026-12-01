@@ -3,10 +3,13 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { getLocalizedTitle, useSiteLanguage } from "./LanguageProvider";
 
 type Project = {
   id: number;
   title: string;
+  titleAmharic?: string | null;
+  titleOromo?: string | null;
   description: string;
   location: string;
   status: string;
@@ -15,6 +18,9 @@ type Project = {
 };
 
 export default function ProjectsSection() {
+  const { language } = useSiteLanguage();
+  const amharic = language === "am";
+  const oromo = language === "om";
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -39,10 +45,10 @@ export default function ProjectsSection() {
 
   function formatDate(date: string | null) {
     if (!date) {
-      return "Not specified";
+      return oromo ? "Hin Ibsaamne" : amharic ? "አልተገለጸም" : "Not specified";
     }
 
-    return new Date(date).toLocaleDateString("en-US", {
+    return new Date(date).toLocaleDateString(oromo ? "om-ET" : amharic ? "am-ET" : "en-US", {
       month: "short",
       day: "numeric",
       year: "numeric",
@@ -78,7 +84,7 @@ export default function ProjectsSection() {
   }
 
   return (
-    <section className="bg-white py-20">
+    <section id="projects" className="scroll-mt-24 bg-white py-20">
 
       <div className="mx-auto max-w-7xl px-6">
 
@@ -90,7 +96,7 @@ export default function ProjectsSection() {
             <div className="h-px w-10 bg-[#D4A72C]" />
 
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#D4A72C]">
-              City Development
+              {oromo ? "Misooma Magaalaa" : amharic ? "የከተማ ልማት" : "City Development"}
             </p>
 
             <div className="h-px w-10 bg-[#D4A72C]" />
@@ -98,12 +104,15 @@ export default function ProjectsSection() {
           </div>
 
           <h2 className="text-3xl font-extrabold tracking-tight text-[#123B5D] md:text-4xl">
-            Transforming Addis Ababa
+            {oromo ? "Finfinnee Jijjiiruu" : amharic ? "አዲስ አበባን መለወጥ" : "Transforming Addis Ababa"}
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-gray-600">
-            Explore development projects that are contributing to the growth,
-            modernization, and transformation of Addis Ababa.
+            {oromo
+              ? "Pirojektoota misoomaa guddina, ammayyummaa fi jijjiirama Finfinneef gumaachan ilaalaa."
+              : amharic
+              ? "ለአዲስ አበባ እድገት፣ ዘመናዊነት እና ለውጥ አስተዋጽኦ የሚያደርጉ የልማት ፕሮጀክቶችን ይመልከቱ።"
+              : "Explore development projects that are contributing to the growth, modernization, and transformation of Addis Ababa."}
           </p>
 
         </div>
@@ -149,11 +158,11 @@ export default function ProjectsSection() {
             </div>
 
             <h3 className="text-lg font-bold text-[#123B5D]">
-              No Projects Available
+              {oromo ? "Pirojektiin Hin Jiru" : amharic ? "ፕሮጀክቶች የሉም" : "No Projects Available"}
             </h3>
 
             <p className="mt-2 text-sm text-gray-500">
-              There are currently no public development projects to display.
+              {oromo ? "Yeroo ammaa pirojektoonni misoomaa uummataa agarsiifaman hin jiran." : amharic ? "በአሁኑ ጊዜ የሚታዩ የህዝብ የልማት ፕሮጀክቶች የሉም።" : "There are currently no public development projects to display."}
             </p>
 
           </div>
@@ -182,7 +191,7 @@ export default function ProjectsSection() {
                       <div className="flex items-start justify-between gap-4">
 
                         <span className="text-xs font-semibold uppercase tracking-wide text-white/70">
-                          Development Project
+                          {oromo ? "Pirojektii Misoomaa" : amharic ? "የልማት ፕሮጀክት" : "Development Project"}
                         </span>
 
                         <span
@@ -190,7 +199,11 @@ export default function ProjectsSection() {
                             project.status
                           )}`}
                         >
-                          {project.status}
+                          {amharic
+                            ? oromo
+                              ? ({ PLANNED: "Karoorfameera", ONGOING: "Hojjetamaa jira", COMPLETED: "Xumurameera", CANCELLED: "Haqameera" } as Record<string, string>)[project.status] ?? project.status
+                              : ({ PLANNED: "ታቅዷል", ONGOING: "በሂደት ላይ", COMPLETED: "ተጠናቋል", CANCELLED: "ተሰርዟል" } as Record<string, string>)[project.status] ?? project.status
+                            : project.status}
                         </span>
 
                       </div>
@@ -213,7 +226,7 @@ export default function ProjectsSection() {
                     <div className="flex flex-1 flex-col p-7">
 
                       <h3 className="text-xl font-bold leading-snug text-[#123B5D] transition-colors duration-300 group-hover:text-[#0F334F]">
-                        {project.title}
+                        {getLocalizedTitle(project, language)}
                       </h3>
 
                       <p className="mt-4 flex-1 text-sm leading-relaxed text-gray-600">
@@ -226,7 +239,7 @@ export default function ProjectsSection() {
                         <div>
 
                           <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
-                            Start Date
+                            {oromo ? "Guyyaa Jalqabaa" : amharic ? "የመጀመሪያ ቀን" : "Start Date"}
                           </p>
 
                           <p className="mt-1 text-sm font-semibold text-gray-700">
@@ -238,7 +251,7 @@ export default function ProjectsSection() {
                         <div className="border-l border-gray-100 pl-4">
 
                           <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
-                            End Date
+                            {oromo ? "Guyyaa Xumuraa" : amharic ? "የመጨረሻ ቀን" : "End Date"}
                           </p>
 
                           <p className="mt-1 text-sm font-semibold text-gray-700">
@@ -263,10 +276,10 @@ export default function ProjectsSection() {
             <div className="mt-10 text-center">
 
               <Link
-                href="/projects"
+                href="/news/projects-achievements"
                 className="inline-flex items-center gap-2 rounded-md border-2 border-[#123B5D] px-6 py-3 text-sm font-bold text-[#123B5D] transition-all duration-300 hover:bg-[#123B5D] hover:text-white"
               >
-                View All Projects
+                {oromo ? "Pirojektoota Hunda Ilaalaa" : amharic ? "ሁሉንም ፕሮጀክቶች ይመልከቱ" : "View All Projects"}
                 <span>→</span>
               </Link>
 

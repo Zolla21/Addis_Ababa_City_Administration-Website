@@ -1,555 +1,1156 @@
-
 "use client";
 
+import { useEffect, useState } from "react";
+import DashboardPageHeader from "@/components/DashboardPageHeader";
+
+type Period =
+  | "today"
+  | "month"
+  | "3months"
+  | "6months"
+  | "year"
+  | "all"
+  | "custom";
+
+interface ReportData {
+  period: {
+    name: string;
+    from: string | null;
+    to: string | null;
+  };
+
+  overview: {
+    totalServices: number;
+    activeServices: number;
+    inactiveServices: number;
+    totalProjects: number;
+    totalNews: number;
+    totalUsers: number;
+    activeUsers: number;
+    inactiveUsers: number;
+    totalRequests: number;
+  };
+
+  projectStatusReport: {
+    status: string;
+    total: number;
+  }[];
+
+  newsStatusReport: {
+    status: string;
+    total: number;
+  }[];
+
+  serviceCategoryReport: {
+    category: string;
+    total: number;
+  }[];
+
+  requestStatusReport: {
+    status: string;
+    total: number;
+  }[];
+
+  requestPriorityReport: {
+    priority: string;
+    total: number;
+  }[];
+
+  requestTypeReport: {
+    requestType: string;
+    total: number;
+  }[];
+
+  monthlyRequestTrend: {
+    year: number;
+    month: number;
+    label: string;
+    total: number;
+  }[];
+
+  activity: {
+    id: string;
+    type: string;
+    title: string;
+    description: string;
+    status: string;
+    createdAt: string;
+  }[];
+}
+
+interface ReportCardProps {
+  title: string;
+  value: number;
+  description?: string;
+}
+
+function ReportCard({
+  title,
+  value,
+  description,
+}: ReportCardProps) {
+  return (
+    <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition hover:shadow-md">
+      <p className="text-sm font-medium text-gray-500">
+        {title}
+      </p>
+
+      <p className="mt-2 text-3xl font-bold text-[#071F33]">
+        {value.toLocaleString()}
+      </p>
+
+      {description && (
+        <p className="mt-1 text-xs text-gray-500">
+          {description}
+        </p>
+      )}
+    </div>
+  );
+}
+
+interface MiniStatProps {
+  label: string;
+  value: number;
+}
+
+function MiniStat({
+  label,
+  value,
+}: MiniStatProps) {
+  return (
+    <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
+      <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
+        {label}
+      </p>
+
+      <p className="mt-1 text-2xl font-bold text-[#071F33]">
+        {value.toLocaleString()}
+      </p>
+    </div>
+  );
+}
+
+function formatStatus(status: string) {
+  return status
+    .replaceAll("_", " ")
+    .toLowerCase()
+    .replace(/\b\w/g, (letter) =>
+      letter.toUpperCase()
+    );
+}
+
+function getStatusClass(status: string) {
+  const normalized = status.toUpperCase();
+
+  if (
+    normalized === "ACTIVE" ||
+    normalized === "PUBLISHED" ||
+    normalized === "COMPLETED" ||
+    normalized === "RESPONDED" ||
+    normalized === "CLOSED"
+  ) {
+    return "bg-green-100 text-green-700";
+  }
+
+  if (
+    normalized === "ONGOING" ||
+    normalized === "IN_PROGRESS" ||
+    normalized === "UNDER_REVIEW" ||
+    normalized === "ASSIGNED"
+  ) {
+    return "bg-blue-100 text-blue-700";
+  }
+
+  if (
+    normalized === "PENDING" ||
+    normalized === "PLANNED" ||
+    normalized === "DRAFT"
+  ) {
+    return "bg-yellow-100 text-yellow-700";
+  }
+
+  if (
+    normalized === "URGENT" ||
+    normalized === "HIGH" ||
+    normalized === "SUSPENDED"
+  ) {
+    return "bg-red-100 text-red-700";
+  }
+
+  return "bg-gray-100 text-gray-700";
+}
+
+function formatDate(date: string) {
+  return new Date(date).toLocaleString(
+    "en-US",
+    {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    }
+  );
+}
+
+function formatPeriodName(
+  period: Period
+) {
+  switch (period) {
+    case "today":
+      return "Today";
+
+    case "month":
+      return "This Month";
+
+    case "3months":
+      return "Last 3 Months";
+
+    case "6months":
+      return "Last 6 Months";
+
+    case "year":
+      return "This Year";
+
+    case "custom":
+      return "Custom Date Range";
+
+    default:
+      return "All Time";
+  }
+}
+
 export default function ReportsPage() {
+  const [data, setData] =
+    useState<ReportData | null>(null);
+
+  const [loading, setLoading] =
+    useState(true);
+
+  const [error, setError] =
+    useState("");
+
+  const [period, setPeriod] =
+    useState<Period>("year");
+
+  const [fromDate, setFromDate] =
+    useState("");
+
+  const [toDate, setToDate] =
+    useState("");
+
+  const loadReports = async (
+    selectedPeriod: Period = period,
+    selectedFrom = fromDate,
+    selectedTo = toDate
+  ) => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const params =
+        new URLSearchParams();
+
+      params.set(
+        "period",
+        selectedPeriod
+      );
+
+      if (
+        selectedPeriod === "custom"
+      ) {
+        if (
+          !selectedFrom ||
+          !selectedTo
+        ) {
+          setError(
+            "Please select both start and end dates."
+          );
+
+          setLoading(false);
+
+          return;
+        }
+
+        params.set(
+          "from",
+          selectedFrom
+        );
+
+        params.set(
+          "to",
+          selectedTo
+        );
+      }
+
+      const response =
+        await fetch(
+          `/api/reports?${params.toString()}`,
+          {
+            cache: "no-store",
+          }
+        );
+
+      const result =
+        await response.json();
+
+      if (
+        !response.ok ||
+        !result.success
+      ) {
+        throw new Error(
+          result.message ||
+            "Unable to load reports."
+        );
+      }
+
+      setData(
+        result as ReportData
+      );
+    } catch (error) {
+      console.error(
+        "LOAD REPORTS ERROR:",
+        error
+      );
+
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Unable to load reports."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadReports("year");
+  }, []);
+
+  const handlePeriodChange = (
+    value: Period
+  ) => {
+    setPeriod(value);
+
+    if (value !== "custom") {
+      loadReports(
+        value,
+        fromDate,
+        toDate
+      );
+    }
+  };
+
+  const handleCustomSearch = () => {
+    loadReports(
+      "custom",
+      fromDate,
+      toDate
+    );
+  };
+
+  if (loading && !data) {
+    return (
+      <div className="flex min-h-[500px] items-center justify-center">
+        <div className="text-center">
+          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-gray-200 border-t-[#D4A72C]" />
+
+          <p className="mt-4 text-sm text-gray-500">
+            Loading administration reports...
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error && !data) {
+    return (
+      <div className="rounded-xl border border-red-200 bg-red-50 p-6">
+        <h2 className="text-lg font-semibold text-red-700">
+          Unable to Load Reports
+        </h2>
+
+        <p className="mt-2 text-sm text-red-600">
+          {error}
+        </p>
+
+        <button
+          onClick={() =>
+            loadReports()
+          }
+          className="mt-4 rounded-lg bg-[#071F33] px-5 py-2 text-sm font-medium text-white transition hover:bg-[#0B2E4A]"
+        >
+          Try Again
+        </button>
+      </div>
+    );
+  }
+
+  if (!data) {
+    return null;
+  }
+
+  const {
+    overview,
+    projectStatusReport,
+    newsStatusReport,
+    serviceCategoryReport,
+    requestStatusReport,
+    requestPriorityReport,
+    requestTypeReport,
+    monthlyRequestTrend,
+    activity,
+  } = data;
+
+  const maximumMonthlyRequests =
+    Math.max(
+      ...monthlyRequestTrend.map(
+        (item) => item.total
+      ),
+      1
+    );
+
   return (
     <main className="w-full min-w-0 overflow-x-hidden bg-[#F4F7F9]">
-      {/* Page Header */}
-      <section className="mb-5 overflow-hidden rounded-xl border border-white/10 bg-[#071F33] text-white shadow-sm">
-        <div className="h-1 w-full bg-[#D4A72C]" />
+      <DashboardPageHeader
+        title="Administration Reports"
+        description="Monitor administration services, projects, news, users and citizen requests."
+        actions={(
+          <button onClick={() => loadReports()} disabled={loading} className="inline-flex min-h-10 items-center justify-center rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white transition hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-60">
+            {loading ? "Refreshing..." : "Refresh Reports"}
+          </button>
+        )}
+      />
 
-        <div className="flex flex-col gap-3 px-4 py-4 sm:px-5 sm:py-5 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4A72C]">
-              Addis Ababa City Administration
-            </p>
-
-            <h1 className="mt-1 text-2xl font-bold">
-              Administration Reports
-            </h1>
-
-            <p className="mt-1 text-sm text-white/65">
-              Overview of administration activities and system statistics.
-            </p>
+      <section className="w-full min-w-0 py-5">
+        {error && data && (
+          <div className="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {error}
           </div>
-        </div>
-      </section>
+        )}
 
-      {/* Main Content */}
-      <section className="w-full min-w-0">
-        {/* Main Statistics */}
-        <div className="mb-5">
-          <div className="mb-3">
-            <h2 className="text-lg font-bold text-[#123B5D]">
+        <section className="mb-6">
+          <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#D4A72C]">
+                Administration Analytics
+              </p>
+
+              <h2 className="mt-1 text-xl font-bold text-[#123B5D]">
+                Reports and Performance Overview
+              </h2>
+
+              <p className="mt-1 text-xs text-gray-500 sm:text-sm">
+                Review administration statistics and citizen service activity.
+              </p>
+            </div>
+          </div>
+
+          <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+            <div className="mb-5">
+              <h2 className="text-lg font-semibold text-[#071F33]">
+                Report Period
+              </h2>
+
+              <p className="mt-1 text-sm text-gray-500">
+                Select the period used to calculate administration statistics.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {[
+                {
+                  value: "today" as Period,
+                  label: "Today",
+                },
+                {
+                  value: "month" as Period,
+                  label: "This Month",
+                },
+                {
+                  value: "3months" as Period,
+                  label: "Last 3 Months",
+                },
+                {
+                  value: "6months" as Period,
+                  label: "Last 6 Months",
+                },
+                {
+                  value: "year" as Period,
+                  label: "This Year",
+                },
+                {
+                  value: "all" as Period,
+                  label: "All Time",
+                },
+                {
+                  value: "custom" as Period,
+                  label: "Custom Range",
+                },
+              ].map((item) => (
+                <button
+                  key={item.value}
+                  onClick={() =>
+                    handlePeriodChange(
+                      item.value
+                    )
+                  }
+                  className={`rounded-lg border px-4 py-2 text-sm font-medium transition ${
+                    period === item.value
+                      ? "border-[#071F33] bg-[#071F33] text-white"
+                      : "border-gray-200 bg-white text-gray-600 hover:border-[#071F33] hover:text-[#071F33]"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+
+            {period === "custom" && (
+              <div className="mt-5 rounded-lg border border-gray-200 bg-gray-50 p-4">
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <div>
+                    <label className="mb-2 block text-sm font-medium text-gray-700">
+                      Start Date
+                    </label>
+
+                    <input
+                      type="date"
+                      value={fromDate}
+                      onChange={(event) =>
+                        setFromDate(
+                          event.target.value
+                        )
+                      }
+                      className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-800 outline-none focus:border-[#071F33] focus:ring-1 focus:ring-[#071F33]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-2 block text-sm font-medium text-gray-700">
+                      End Date
+                    </label>
+
+                    <input
+                      type="date"
+                      value={toDate}
+                      onChange={(event) =>
+                        setToDate(
+                          event.target.value
+                        )
+                      }
+                      className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-800 outline-none focus:border-[#071F33] focus:ring-1 focus:ring-[#071F33]"
+                    />
+                  </div>
+
+                  <div className="flex items-end">
+                    <button
+                      onClick={
+                        handleCustomSearch
+                      }
+                      className="w-full rounded-lg bg-[#071F33] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#0B2E4A]"
+                    >
+                      Generate Report
+                    </button>
+                  </div>
+                </div>
+
+                {error && (
+                  <p className="mt-3 text-sm text-red-600">
+                    {error}
+                  </p>
+                )}
+              </div>
+            )}
+
+            <div className="mt-4 flex items-center gap-2 text-sm text-gray-500">
+              <span className="font-medium text-[#071F33]">
+                Current period:
+              </span>
+
+              <span>
+                {formatPeriodName(
+                  period
+                )}
+              </span>
+            </div>
+          </section>
+        </section>
+
+        <section>
+          <div className="mb-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#D4A72C]">
+              Key Statistics
+            </p>
+
+            <h2 className="mt-1 text-lg font-semibold text-[#071F33]">
               Administration Overview
             </h2>
 
-            <p className="mt-1 text-sm text-gray-500">
-              Summary of key administration activities.
+            <p className="text-sm text-gray-500">
+              Statistics for the selected reporting period.
             </p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {/* Services */}
-            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-sm font-medium text-gray-500">
-                    Total Services
-                  </p>
+            <ReportCard
+              title="Total Services"
+              value={
+                overview.totalServices
+              }
+              description={`${overview.activeServices} active services`}
+            />
 
-                  <h3 className="mt-1 text-2xl font-extrabold text-[#123B5D]">
-                    24
-                  </h3>
+            <ReportCard
+              title="Total Projects"
+              value={
+                overview.totalProjects
+              }
+            />
 
-                  <p className="mt-1 text-sm text-green-600">
-                    20 Active Services
-                  </p>
+            <ReportCard
+              title="Total News"
+              value={
+                overview.totalNews
+              }
+            />
+
+            <ReportCard
+              title="Service Requests"
+              value={
+                overview.totalRequests
+              }
+              description="Citizen requests received"
+            />
+          </div>
+        </section>
+
+        <section className="mt-6 space-y-6">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#D4A72C]">
+              Data Analysis
+            </p>
+
+            <h2 className="mt-1 text-lg font-semibold text-[#071F33]">
+              Visual Analytics
+            </h2>
+
+            <p className="text-sm text-gray-500">
+              Visual summary for the selected period.
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+            <div className="mb-6">
+              <h3 className="text-base font-semibold text-[#071F33]">
+                Monthly Service Request Trend
+              </h3>
+
+              <p className="mt-1 text-sm text-gray-500">
+                Service requests received during the selected period.
+              </p>
+            </div>
+
+            {monthlyRequestTrend.length ===
+            0 ? (
+              <p className="text-sm text-gray-500">
+                No request trend data available.
+              </p>
+            ) : (
+              <div className="overflow-x-auto">
+                <div className="flex h-72 min-w-[650px] items-end gap-3 border-b border-gray-200 px-2 pb-8 sm:gap-5">
+                  {monthlyRequestTrend.map(
+                    (item) => {
+                      const height =
+                        item.total === 0
+                          ? 4
+                          : Math.max(
+                              (item.total /
+                                maximumMonthlyRequests) *
+                                100,
+                              8
+                            );
+
+                      return (
+                        <div
+                          key={`${item.year}-${item.month}`}
+                          className="flex h-full min-w-[40px] flex-1 flex-col items-center justify-end"
+                        >
+                          <span className="mb-2 text-xs font-semibold text-[#071F33]">
+                            {item.total}
+                          </span>
+
+                          <div
+                            className="w-full max-w-[46px] rounded-t-md bg-[#071F33] transition-all duration-500 hover:bg-[#0B2E4A]"
+                            style={{
+                              height: `${height}%`,
+                            }}
+                            title={`${item.label} ${item.year}: ${item.total} requests`}
+                          />
+
+                          <span className="mt-2 text-xs text-gray-500">
+                            {item.label}
+                          </span>
+                        </div>
+                      );
+                    }
+                  )}
                 </div>
+              </div>
+            )}
+          </div>
 
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#123B5D]/10 text-[#123B5D]">
-                  <svg
-                    className="h-5 w-5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M4 6h16M4 12h16M4 18h16"
-                    />
-                  </svg>
-                </div>
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+              <h3 className="text-base font-semibold text-[#071F33]">
+                Request Status Distribution
+              </h3>
+
+              <div className="mt-6 space-y-5">
+                {requestStatusReport.map(
+                  (item) => {
+                    const percentage =
+                      overview.totalRequests >
+                      0
+                        ? Math.round(
+                            (item.total /
+                              overview.totalRequests) *
+                              100
+                          )
+                        : 0;
+
+                    return (
+                      <div
+                        key={item.status}
+                      >
+                        <div className="mb-2 flex justify-between">
+                          <span className="text-sm font-medium text-gray-700">
+                            {formatStatus(
+                              item.status
+                            )}
+                          </span>
+
+                          <span className="text-sm font-semibold text-[#071F33]">
+                            {item.total}
+                          </span>
+                        </div>
+
+                        <div className="h-2 overflow-hidden rounded-full bg-gray-100">
+                          <div
+                            className="h-full rounded-full bg-[#071F33]"
+                            style={{
+                              width: `${percentage}%`,
+                            }}
+                          />
+                        </div>
+
+                        <p className="mt-1 text-right text-xs text-gray-400">
+                          {percentage}%
+                        </p>
+                      </div>
+                    );
+                  }
+                )}
+
+                {requestStatusReport.length ===
+                  0 && (
+                  <p className="text-sm text-gray-500">
+                    No request status data.
+                  </p>
+                )}
               </div>
             </div>
 
-            {/* Citizens */}
-            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-sm font-medium text-gray-500">
-                    Registered Citizens
+            <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+              <h3 className="text-base font-semibold text-[#071F33]">
+                Request Priority Distribution
+              </h3>
+
+              <div className="mt-6 space-y-5">
+                {requestPriorityReport.map(
+                  (item) => {
+                    const percentage =
+                      overview.totalRequests >
+                      0
+                        ? Math.round(
+                            (item.total /
+                              overview.totalRequests) *
+                              100
+                          )
+                        : 0;
+
+                    return (
+                      <div
+                        key={item.priority}
+                      >
+                        <div className="mb-2 flex justify-between">
+                          <span className="text-sm font-medium text-gray-700">
+                            {formatStatus(
+                              item.priority
+                            )}
+                          </span>
+
+                          <span className="text-sm font-semibold text-[#071F33]">
+                            {item.total}
+                          </span>
+                        </div>
+
+                        <div className="h-2 overflow-hidden rounded-full bg-gray-100">
+                          <div
+                            className="h-full rounded-full bg-[#D4A72C]"
+                            style={{
+                              width: `${percentage}%`,
+                            }}
+                          />
+                        </div>
+
+                        <p className="mt-1 text-right text-xs text-gray-400">
+                          {percentage}%
+                        </p>
+                      </div>
+                    );
+                  }
+                )}
+
+                {requestPriorityReport.length ===
+                  0 && (
+                  <p className="text-sm text-gray-500">
+                    No priority data.
                   </p>
-
-                  <h3 className="mt-1 text-2xl font-extrabold text-[#123B5D]">
-                    12,540
-                  </h3>
-
-                  <p className="mt-1 text-sm text-gray-500">
-                    Citizen records
-                  </p>
-                </div>
-
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#123B5D]/10 text-[#123B5D]">
-                  <svg
-                    className="h-5 w-5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                  >
-                    <circle cx="12" cy="8" r="3" />
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M5 20a7 7 0 0 1 14 0"
-                    />
-                  </svg>
-                </div>
-              </div>
-            </div>
-
-            {/* Projects */}
-            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-sm font-medium text-gray-500">
-                    Total Projects
-                  </p>
-
-                  <h3 className="mt-1 text-2xl font-extrabold text-[#123B5D]">
-                    18
-                  </h3>
-
-                  <p className="mt-1 text-sm text-blue-600">
-                    12 Ongoing Projects
-                  </p>
-                </div>
-
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-                  <svg
-                    className="h-5 w-5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M4 7h16M4 7v13h16V7M9 7V4h6v3"
-                    />
-                  </svg>
-                </div>
-              </div>
-            </div>
-
-            {/* News */}
-            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-sm font-medium text-gray-500">
-                    Published News
-                  </p>
-
-                  <h3 className="mt-1 text-2xl font-extrabold text-[#123B5D]">
-                    36
-                  </h3>
-
-                  <p className="mt-1 text-sm text-blue-600">
-                    News articles
-                  </p>
-                </div>
-
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#D4A72C]/10 text-[#D4A72C]">
-                  <svg
-                    className="h-5 w-5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M5 4h14v16H5z"
-                    />
-
-                    <path
-                      strokeLinecap="round"
-                      d="M8 8h8M8 12h8M8 16h5"
-                    />
-                  </svg>
-                </div>
+                )}
               </div>
             </div>
           </div>
-        </div>
 
-        {/* User Statistics */}
-        <div className="mb-5">
-          <div className="mb-3">
-            <h2 className="text-lg font-bold text-[#123B5D]">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+              <h3 className="text-base font-semibold text-[#071F33]">
+                Project Status
+              </h3>
+
+              <div className="mt-6 space-y-5">
+                {projectStatusReport.map(
+                  (item) => {
+                    const maximum =
+                      Math.max(
+                        ...projectStatusReport.map(
+                          (entry) =>
+                            entry.total
+                        ),
+                        1
+                      );
+
+                    const percentage =
+                      (item.total /
+                        maximum) *
+                      100;
+
+                    return (
+                      <div
+                        key={item.status}
+                      >
+                        <div className="mb-2 flex justify-between">
+                          <span className="text-sm font-medium text-gray-700">
+                            {formatStatus(
+                              item.status
+                            )}
+                          </span>
+
+                          <span className="text-sm font-semibold text-[#071F33]">
+                            {item.total}
+                          </span>
+                        </div>
+
+                        <div className="h-3 overflow-hidden rounded-full bg-gray-100">
+                          <div
+                            className="h-full rounded-full bg-[#071F33]"
+                            style={{
+                              width: `${percentage}%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+                    );
+                  }
+                )}
+
+                {projectStatusReport.length ===
+                  0 && (
+                  <p className="text-sm text-gray-500">
+                    No project data.
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+              <h3 className="text-base font-semibold text-[#071F33]">
+                News Status
+              </h3>
+
+              <div className="mt-6 space-y-5">
+                {newsStatusReport.map(
+                  (item) => {
+                    const maximum =
+                      Math.max(
+                        ...newsStatusReport.map(
+                          (entry) =>
+                            entry.total
+                        ),
+                        1
+                      );
+
+                    const percentage =
+                      (item.total /
+                        maximum) *
+                      100;
+
+                    return (
+                      <div
+                        key={item.status}
+                      >
+                        <div className="mb-2 flex justify-between">
+                          <span className="text-sm font-medium text-gray-700">
+                            {formatStatus(
+                              item.status
+                            )}
+                          </span>
+
+                          <span className="text-sm font-semibold text-[#071F33]">
+                            {item.total}
+                          </span>
+                        </div>
+
+                        <div className="h-3 overflow-hidden rounded-full bg-gray-100">
+                          <div
+                            className="h-full rounded-full bg-[#D4A72C]"
+                            style={{
+                              width: `${percentage}%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+                    );
+                  }
+                )}
+
+                {newsStatusReport.length ===
+                  0 && (
+                  <p className="text-sm text-gray-500">
+                    No news data.
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+            <h3 className="text-base font-semibold text-[#071F33]">
+              Service Category Distribution
+            </h3>
+
+            <div className="mt-6 space-y-5">
+              {serviceCategoryReport.map(
+                (item) => {
+                  const maximum =
+                    Math.max(
+                      ...serviceCategoryReport.map(
+                        (entry) =>
+                          entry.total
+                      ),
+                      1
+                    );
+
+                  const percentage =
+                    (item.total /
+                      maximum) *
+                    100;
+
+                  return (
+                    <div
+                      key={item.category}
+                    >
+                      <div className="mb-2 flex justify-between">
+                        <span className="text-sm font-medium text-gray-700">
+                          {item.category}
+                        </span>
+
+                        <span className="text-sm font-semibold text-[#071F33]">
+                          {item.total}
+                        </span>
+                      </div>
+
+                      <div className="h-3 overflow-hidden rounded-full bg-gray-100">
+                        <div
+                          className="h-full rounded-full bg-[#071F33]"
+                          style={{
+                            width: `${percentage}%`,
+                          }}
+                        />
+                      </div>
+                    </div>
+                  );
+                }
+              )}
+
+              {serviceCategoryReport.length ===
+                0 && (
+                <p className="text-sm text-gray-500">
+                  No service category data.
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+
+        <section className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+          <div className="mb-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#D4A72C]">
+              Administration Accounts
+            </p>
+
+            <h2 className="mt-1 text-lg font-semibold text-[#071F33]">
               User Statistics
             </h2>
 
-            <p className="mt-1 text-sm text-gray-500">
-              Current administration user account status.
+            <p className="text-sm text-gray-500">
+              Administration system user accounts.
             </p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-              <p className="text-sm font-medium text-gray-500">
-                Total Users
-              </p>
+            <MiniStat
+              label="Total Users"
+              value={
+                overview.totalUsers
+              }
+            />
 
-              <h3 className="mt-1 text-2xl font-extrabold text-[#123B5D]">
-                4
-              </h3>
+            <MiniStat
+              label="Active Users"
+              value={
+                overview.activeUsers
+              }
+            />
 
-              <p className="mt-1 text-sm text-gray-500">
-                Administration users
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-              <p className="text-sm font-medium text-gray-500">
-                Active Users
-              </p>
-
-              <h3 className="mt-1 text-2xl font-extrabold text-green-600">
-                3
-              </h3>
-
-              <p className="mt-1 text-sm text-gray-500">
-                Currently active
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-              <p className="text-sm font-medium text-gray-500">
-                Inactive Users
-              </p>
-
-              <h3 className="mt-1 text-2xl font-extrabold text-gray-500">
-                1
-              </h3>
-
-              <p className="mt-1 text-sm text-gray-500">
-                Currently inactive
-              </p>
-            </div>
+            <MiniStat
+              label="Inactive Users"
+              value={
+                overview.inactiveUsers
+              }
+            />
           </div>
-        </div>
+        </section>
 
-        {/* Project Status Report */}
-        <div className="mb-5">
-          <div className="mb-3">
-            <h2 className="text-lg font-bold text-[#123B5D]">
-              Project Status Report
+        <section className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+          <div className="mb-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#D4A72C]">
+              Citizen Communication
+            </p>
+
+            <h2 className="mt-1 text-lg font-semibold text-[#071F33]">
+              Request Types
             </h2>
 
-            <p className="mt-1 text-sm text-gray-500">
-              Current project distribution by implementation status.
+            <p className="text-sm text-gray-500">
+              Distribution of citizen request categories.
             </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-              <p className="text-sm font-medium text-gray-500">
-                Planning
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {requestTypeReport.map(
+              (item) => (
+                <div
+                  key={item.requestType}
+                  className="flex items-center justify-between rounded-lg border border-gray-200 bg-gray-50 p-4 transition hover:border-[#D4A72C] hover:bg-white"
+                >
+                  <span className="text-sm text-gray-700">
+                    {formatStatus(
+                      item.requestType
+                    )}
+                  </span>
+
+                  <span className="rounded-full bg-[#071F33] px-3 py-1 text-xs font-semibold text-white">
+                    {item.total}
+                  </span>
+                </div>
+              )
+            )}
+
+            {requestTypeReport.length ===
+              0 && (
+              <p className="text-sm text-gray-500">
+                No request type data.
               </p>
-
-              <h3 className="mt-1 text-2xl font-extrabold text-yellow-600">
-                1
-              </h3>
-            </div>
-
-            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-              <p className="text-sm font-medium text-gray-500">
-                Ongoing
-              </p>
-
-              <h3 className="mt-1 text-2xl font-extrabold text-blue-700">
-                12
-              </h3>
-            </div>
-
-            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-              <p className="text-sm font-medium text-gray-500">
-                Completed
-              </p>
-
-              <h3 className="mt-1 text-2xl font-extrabold text-green-600">
-                4
-              </h3>
-            </div>
-
-            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-              <p className="text-sm font-medium text-gray-500">
-                Suspended
-              </p>
-
-              <h3 className="mt-1 text-2xl font-extrabold text-red-600">
-                1
-              </h3>
-            </div>
+            )}
           </div>
-        </div>
+        </section>
 
-        {/* News Status Report */}
-        <div className="mb-5">
-          <div className="mb-3">
-            <h2 className="text-lg font-bold text-[#123B5D]">
-              News Status Report
-            </h2>
-
-            <p className="mt-1 text-sm text-gray-500">
-              Overview of published, draft, and archived news content.
+        <section className="mt-6 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+          <div className="mb-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#D4A72C]">
+              System Monitoring
             </p>
-          </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-              <p className="text-sm font-medium text-gray-500">
-                Published
-              </p>
-
-              <h3 className="mt-1 text-2xl font-extrabold text-green-600">
-                36
-              </h3>
-            </div>
-
-            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-              <p className="text-sm font-medium text-gray-500">
-                Draft
-              </p>
-
-              <h3 className="mt-1 text-2xl font-extrabold text-yellow-600">
-                5
-              </h3>
-            </div>
-
-            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-              <p className="text-sm font-medium text-gray-500">
-                Archived
-              </p>
-
-              <h3 className="mt-1 text-2xl font-extrabold text-gray-500">
-                3
-              </h3>
-            </div>
-          </div>
-        </div>
-
-        {/* Citizen Service Report */}
-        <div className="mb-5 min-w-0">
-          <div className="mb-3">
-            <h2 className="text-lg font-bold text-[#123B5D]">
-              Citizen Service Report
-            </h2>
-
-            <p className="mt-1 text-sm text-gray-500">
-              Service distribution by category and operational status.
-            </p>
-          </div>
-
-          <div className="min-w-0 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[700px]">
-                <thead className="bg-[#123B5D] text-white">
-                  <tr>
-                    <th className="px-5 py-3.5 text-left text-sm font-semibold">
-                      Service Category
-                    </th>
-
-                    <th className="px-5 py-3.5 text-left text-sm font-semibold">
-                      Total
-                    </th>
-
-                    <th className="px-5 py-3.5 text-left text-sm font-semibold">
-                      Active
-                    </th>
-
-                    <th className="px-5 py-3.5 text-left text-sm font-semibold">
-                      Inactive
-                    </th>
-                  </tr>
-                </thead>
-
-                <tbody className="divide-y divide-gray-100">
-                  <tr className="transition hover:bg-[#F4F7F9]">
-                    <td className="px-5 py-3.5 text-sm font-medium text-gray-700">
-                      Civil Registration
-                    </td>
-
-                    <td className="px-5 py-3.5 text-sm text-gray-700">
-                      5
-                    </td>
-
-                    <td className="px-5 py-3.5 text-sm font-semibold text-green-600">
-                      5
-                    </td>
-
-                    <td className="px-5 py-3.5 text-sm text-gray-500">
-                      0
-                    </td>
-                  </tr>
-
-                  <tr className="transition hover:bg-[#F4F7F9]">
-                    <td className="px-5 py-3.5 text-sm font-medium text-gray-700">
-                      Business
-                    </td>
-
-                    <td className="px-5 py-3.5 text-sm text-gray-700">
-                      4
-                    </td>
-
-                    <td className="px-5 py-3.5 text-sm font-semibold text-green-600">
-                      4
-                    </td>
-
-                    <td className="px-5 py-3.5 text-sm text-gray-500">
-                      0
-                    </td>
-                  </tr>
-
-                  <tr className="transition hover:bg-[#F4F7F9]">
-                    <td className="px-5 py-3.5 text-sm font-medium text-gray-700">
-                      Land Administration
-                    </td>
-
-                    <td className="px-5 py-3.5 text-sm text-gray-700">
-                      3
-                    </td>
-
-                    <td className="px-5 py-3.5 text-sm font-semibold text-green-600">
-                      3
-                    </td>
-
-                    <td className="px-5 py-3.5 text-sm text-gray-500">
-                      0
-                    </td>
-                  </tr>
-
-                  <tr className="transition hover:bg-[#F4F7F9]">
-                    <td className="px-5 py-3.5 text-sm font-medium text-gray-700">
-                      Construction
-                    </td>
-
-                    <td className="px-5 py-3.5 text-sm text-gray-700">
-                      5
-                    </td>
-
-                    <td className="px-5 py-3.5 text-sm font-semibold text-green-600">
-                      4
-                    </td>
-
-                    <td className="px-5 py-3.5 text-sm font-semibold text-red-600">
-                      1
-                    </td>
-                  </tr>
-
-                  <tr className="transition hover:bg-[#F4F7F9]">
-                    <td className="px-5 py-3.5 text-sm font-medium text-gray-700">
-                      Municipal Services
-                    </td>
-
-                    <td className="px-5 py-3.5 text-sm text-gray-700">
-                      7
-                    </td>
-
-                    <td className="px-5 py-3.5 text-sm font-semibold text-green-600">
-                      4
-                    </td>
-
-                    <td className="px-5 py-3.5 text-sm font-semibold text-red-600">
-                      3
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        {/* Recent Activity */}
-        <div className="min-w-0">
-          <div className="mb-3">
-            <h2 className="text-lg font-bold text-[#123B5D]">
+            <h2 className="mt-1 text-lg font-semibold text-[#071F33]">
               Recent Administration Activity
             </h2>
 
-            <p className="mt-1 text-sm text-gray-500">
-              Recent actions recorded across the administration portal.
+            <p className="text-sm text-gray-500">
+              Latest activity for the selected reporting period.
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-            <div className="divide-y divide-gray-100">
-              <div className="flex gap-3 px-4 py-4 sm:px-5">
-                <div className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#D4A72C]" />
+          {activity.length === 0 ? (
+            <p className="text-sm text-gray-500">
+              No recent activity available.
+            </p>
+          ) : (
+            <div className="space-y-4">
+              {activity.map(
+                (item) => (
+                  <div
+                    key={item.id}
+                    className="flex flex-col gap-3 rounded-lg border border-gray-100 bg-gray-50 p-4 transition hover:border-gray-200 hover:bg-white sm:flex-row sm:items-start sm:justify-between"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-full bg-[#071F33] px-2.5 py-1 text-xs font-medium text-white">
+                          {item.type}
+                        </span>
 
-                <div>
-                  <p className="text-sm font-semibold text-gray-800">
-                    New city news article published
-                  </p>
+                        <span
+                          className={`rounded-full px-2.5 py-1 text-xs font-medium ${getStatusClass(
+                            item.status
+                          )}`}
+                        >
+                          {formatStatus(
+                            item.status
+                          )}
+                        </span>
+                      </div>
 
-                  <p className="mt-1 text-sm text-gray-500">
-                    News Management • Recent activity
-                  </p>
-                </div>
-              </div>
+                      <h3 className="mt-2 text-sm font-semibold text-[#071F33]">
+                        {item.title}
+                      </h3>
 
-              <div className="flex gap-3 px-4 py-4 sm:px-5">
-                <div className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#D4A72C]" />
+                      <p className="mt-1 text-sm text-gray-600">
+                        {item.description}
+                      </p>
+                    </div>
 
-                <div>
-                  <p className="text-sm font-semibold text-gray-800">
-                    Citizen service information updated
-                  </p>
-
-                  <p className="mt-1 text-sm text-gray-500">
-                    Citizen Services • Recent activity
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-3 px-4 py-4 sm:px-5">
-                <div className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#D4A72C]" />
-
-                <div>
-                  <p className="text-sm font-semibold text-gray-800">
-                    New development project added
-                  </p>
-
-                  <p className="mt-1 text-sm text-gray-500">
-                    Projects • Recent activity
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-3 px-4 py-4 sm:px-5">
-                <div className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[#D4A72C]" />
-
-                <div>
-                  <p className="text-sm font-semibold text-gray-800">
-                    Administration user information updated
-                  </p>
-
-                  <p className="mt-1 text-sm text-gray-500">
-                    User Management • Recent activity
-                  </p>
-                </div>
-              </div>
+                    <div className="shrink-0 text-xs text-gray-500">
+                      {formatDate(
+                        item.createdAt
+                      )}
+                    </div>
+                  </div>
+                )
+              )}
             </div>
-          </div>
-        </div>
+          )}
+        </section>
       </section>
     </main>
   );
 }
-

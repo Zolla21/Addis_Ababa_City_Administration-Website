@@ -1,11 +1,13 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
+import DashboardPageHeader from "@/components/DashboardPageHeader";
 
 type Project = {
   id: number;
   title: string;
+  titleAmharic: string | null;
+  titleOromo: string | null;
   description: string;
   location: string;
   status: "PLANNED" | "ONGOING" | "COMPLETED" | "CANCELLED";
@@ -44,6 +46,8 @@ export default function ProjectsPage() {
   const [editingId, setEditingId] = useState<number | null>(null);
 
   const [title, setTitle] = useState("");
+  const [titleAmharic, setTitleAmharic] = useState("");
+  const [titleOromo, setTitleOromo] = useState("");
   const [description, setDescription] = useState("");
   const [location, setLocation] = useState("");
   const [status, setStatus] =
@@ -70,7 +74,9 @@ export default function ProjectsPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.message || "Unable to load projects.");
+        setError(
+          data.message || "Unable to load projects."
+        );
         return;
       }
 
@@ -88,8 +94,12 @@ export default function ProjectsPage() {
 
     const matchesSearch =
       project.title.toLowerCase().includes(searchValue) ||
-      project.description.toLowerCase().includes(searchValue) ||
-      project.location.toLowerCase().includes(searchValue) ||
+      project.description
+        .toLowerCase()
+        .includes(searchValue) ||
+      project.location
+        .toLowerCase()
+        .includes(searchValue) ||
       project.status.toLowerCase().includes(searchValue);
 
     const matchesStatus =
@@ -102,6 +112,8 @@ export default function ProjectsPage() {
   const openAddForm = () => {
     setEditingId(null);
     setTitle("");
+    setTitleAmharic("");
+    setTitleOromo("");
     setDescription("");
     setLocation("");
     setStatus("PLANNED");
@@ -110,11 +122,18 @@ export default function ProjectsPage() {
     setError("");
     setSuccess("");
     setShowForm(true);
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
   };
 
   const openEditForm = (project: Project) => {
     setEditingId(project.id);
     setTitle(project.title);
+    setTitleAmharic(project.titleAmharic || "");
+    setTitleOromo(project.titleOromo || "");
     setDescription(project.description);
     setLocation(project.location);
     setStatus(project.status);
@@ -145,6 +164,8 @@ export default function ProjectsPage() {
     setShowForm(false);
     setEditingId(null);
     setTitle("");
+    setTitleAmharic("");
+    setTitleOromo("");
     setDescription("");
     setLocation("");
     setStatus("PLANNED");
@@ -211,6 +232,8 @@ export default function ProjectsPage() {
 
       const payload = {
         title: title.trim(),
+        titleAmharic: titleAmharic.trim() || null,
+        titleOromo: titleOromo.trim() || null,
         description: description.trim(),
         location: location.trim(),
         status,
@@ -342,74 +365,93 @@ export default function ProjectsPage() {
   };
 
   return (
-    <main className="w-full min-w-0 overflow-x-hidden bg-[#F4F7F9]">
-      {/* Compact Header */}
-      <header className="overflow-hidden rounded-xl border border-white/10 bg-[#071F33] text-white shadow-sm">
-        <div className="h-1 w-full bg-[#D4A72C]" />
+    <main className="w-full min-w-0 overflow-x-hidden">
 
-        <div className="flex items-center justify-between gap-3 px-4 py-3">
-          <div className="min-w-0">
-            <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#D4A72C]">
-              Addis Ababa City Administration
-            </p>
-
-            <h1 className="mt-0.5 text-base font-bold sm:text-lg">
-              Administration Portal
-            </h1>
-          </div>
-
-          <a
-            href="/dashboard"
-            className="shrink-0 rounded-lg bg-[#D4A72C] px-3 py-2 text-xs font-semibold text-[#071F33] transition hover:bg-[#c29825]"
-          >
-            Dashboard
-          </a>
-        </div>
-      </header>
+      <DashboardPageHeader title="Project Management" description="Manage and monitor city development projects." />
 
       <section className="w-full min-w-0 py-5">
-        {/* Page Heading */}
+
+        {/* PAGE INTRODUCTION */}
+
         <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+
           <div className="min-w-0">
-            <h2 className="text-2xl font-bold text-[#123B5D]">
-              Projects Management
+
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#D4A72C]">
+              Development Administration
+            </p>
+
+            <h2 className="mt-1 text-xl font-bold text-[#123B5D]">
+              Manage City Projects
             </h2>
 
             <p className="mt-1 text-xs text-gray-500 sm:text-sm">
-              Manage Addis Ababa City Administration projects.
+              Create, monitor, update and manage Addis Ababa City Administration projects.
             </p>
+
           </div>
 
-          <button
-            onClick={openAddForm}
-            className="shrink-0 rounded-lg bg-[#123B5D] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0d2d46]"
-          >
-            + Add Project
-          </button>
+          {!showForm && (
+            <button
+              type="button"
+              onClick={openAddForm}
+              className="shrink-0 rounded-lg bg-[#123B5D] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0d2d46]"
+            >
+              + Add Project
+            </button>
+          )}
+
         </div>
 
-        {/* Success Message */}
+        {/* MESSAGES */}
+
         {success && (
-          <div className="mb-4 rounded-lg border border-green-200 bg-green-50 px-3 py-2.5 text-xs font-medium text-green-700 sm:text-sm">
-            {success}
+          <div className="mb-4 flex items-center justify-between gap-3 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-medium text-green-700">
+
+            <span>{success}</span>
+
+            <button
+              type="button"
+              onClick={() => setSuccess("")}
+              className="text-green-700 hover:text-green-900"
+              aria-label="Close success message"
+            >
+              ×
+            </button>
+
           </div>
         )}
 
-        {/* Error Message */}
         {error && !showForm && (
-          <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-xs font-medium text-red-700 sm:text-sm">
-            {error}
+          <div className="mb-4 flex items-center justify-between gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+
+            <span>{error}</span>
+
+            <button
+              type="button"
+              onClick={() => setError("")}
+              className="text-red-700 hover:text-red-900"
+              aria-label="Close error message"
+            >
+              ×
+            </button>
+
           </div>
         )}
 
-        {/* Add/Edit Form */}
+        {/* ADD OR EDIT FORM */}
+
         {showForm && (
           <div className="mb-5 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+
             <div className="h-1 w-full bg-[#D4A72C]" />
 
-            <div className="p-4 md:p-5">
-              <div className="mb-4 flex items-center justify-between border-b border-gray-200 pb-3">
+            <div className="p-4 sm:p-5">
+
+              <div className="mb-5 flex items-center justify-between gap-3 border-b border-gray-200 pb-4">
+
                 <div className="min-w-0">
+
                   <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D4A72C]">
                     Project Details
                   </p>
@@ -423,6 +465,7 @@ export default function ProjectsPage() {
                   <p className="mt-0.5 text-xs text-gray-500">
                     Enter project information below.
                   </p>
+
                 </div>
 
                 <button
@@ -433,19 +476,25 @@ export default function ProjectsPage() {
                 >
                   ×
                 </button>
+
               </div>
 
               {error && (
-                <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-xs text-red-700">
+                <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                   {error}
                 </div>
               )}
 
               <form onSubmit={handleSubmit}>
+
                 <div className="space-y-4">
-                  {/* Title + Location */}
+
+                  {/* TITLE AND LOCATION */}
+
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+
                     <div>
+
                       <label className="mb-1.5 block text-xs font-semibold text-gray-700">
                         Project Title
                       </label>
@@ -458,11 +507,13 @@ export default function ProjectsPage() {
                         }
                         placeholder="Enter project title"
                         required
-                        className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition focus:border-[#123B5D] focus:ring-2 focus:ring-[#123B5D]/10"
+                        className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[#123B5D] focus:ring-2 focus:ring-[#123B5D]/10"
                       />
+
                     </div>
 
                     <div>
+
                       <label className="mb-1.5 block text-xs font-semibold text-gray-700">
                         Location
                       </label>
@@ -475,13 +526,43 @@ export default function ProjectsPage() {
                         }
                         placeholder="Enter project location"
                         required
-                        className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition focus:border-[#123B5D] focus:ring-2 focus:ring-[#123B5D]/10"
+                        className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[#123B5D] focus:ring-2 focus:ring-[#123B5D]/10"
                       />
+
                     </div>
+
                   </div>
 
-                  {/* Description */}
                   <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-gray-700">
+                      Project Title in Amharic (optional)
+                    </label>
+                    <input
+                      type="text"
+                      value={titleAmharic}
+                      onChange={(e) => setTitleAmharic(e.target.value)}
+                      placeholder="የፕሮጀክቱን ርዕስ በአማርኛ ያስገቡ"
+                      className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[#123B5D] focus:ring-2 focus:ring-[#123B5D]/10"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1.5 block text-xs font-semibold text-gray-700">
+                      Project Title in Afaan Oromo (optional)
+                    </label>
+                    <input
+                      type="text"
+                      value={titleOromo}
+                      onChange={(e) => setTitleOromo(e.target.value)}
+                      placeholder="Mata-duree pirojektii Afaan Oromootiin galchi"
+                      className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[#123B5D] focus:ring-2 focus:ring-[#123B5D]/10"
+                    />
+                  </div>
+
+                  {/* DESCRIPTION */}
+
+                  <div>
+
                     <label className="mb-1.5 block text-xs font-semibold text-gray-700">
                       Description
                     </label>
@@ -494,13 +575,17 @@ export default function ProjectsPage() {
                       placeholder="Enter project description"
                       required
                       rows={4}
-                      className="w-full resize-none rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-800 outline-none transition focus:border-[#123B5D] focus:ring-2 focus:ring-[#123B5D]/10"
+                      className="w-full resize-none rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[#123B5D] focus:ring-2 focus:ring-[#123B5D]/10"
                     />
+
                   </div>
 
-                  {/* Status + Dates */}
+                  {/* STATUS AND DATES */}
+
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+
                     <div>
+
                       <label className="mb-1.5 block text-xs font-semibold text-gray-700">
                         Status
                       </label>
@@ -514,6 +599,7 @@ export default function ProjectsPage() {
                         }
                         className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition focus:border-[#123B5D] focus:ring-2 focus:ring-[#123B5D]/10"
                       >
+
                         {statuses.map((item) => (
                           <option
                             key={item.value}
@@ -522,10 +608,13 @@ export default function ProjectsPage() {
                             {item.label}
                           </option>
                         ))}
+
                       </select>
+
                     </div>
 
                     <div>
+
                       <label className="mb-1.5 block text-xs font-semibold text-gray-700">
                         Start Date
                       </label>
@@ -538,9 +627,11 @@ export default function ProjectsPage() {
                         }
                         className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition focus:border-[#123B5D] focus:ring-2 focus:ring-[#123B5D]/10"
                       />
+
                     </div>
 
                     <div>
+
                       <label className="mb-1.5 block text-xs font-semibold text-gray-700">
                         End Date
                       </label>
@@ -553,12 +644,17 @@ export default function ProjectsPage() {
                         }
                         className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition focus:border-[#123B5D] focus:ring-2 focus:ring-[#123B5D]/10"
                       />
+
                     </div>
+
                   </div>
+
                 </div>
 
-                {/* Form Buttons */}
+                {/* FORM ACTIONS */}
+
                 <div className="mt-5 flex flex-col gap-2 border-t border-gray-200 pt-4 sm:flex-row sm:justify-end">
+
                   <button
                     type="button"
                     onClick={closeForm}
@@ -579,29 +675,44 @@ export default function ProjectsPage() {
                       ? "Update Project"
                       : "Save Project"}
                   </button>
+
                 </div>
+
               </form>
+
             </div>
+
           </div>
         )}
 
-        {/* Search & Filter */}
+        {/* SEARCH AND FILTER */}
+
         <div className="mb-5 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+
           <div className="h-1 w-full bg-[#D4A72C]" />
 
-          <div className="p-4">
-            <div className="mb-3">
-              <h3 className="text-base font-bold text-[#123B5D]">
-                Search & Filter Projects
+          <div className="p-4 sm:p-5">
+
+            <div className="mb-4">
+
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D4A72C]">
+                Project Administration
+              </p>
+
+              <h3 className="mt-1 text-base font-bold text-[#123B5D]">
+                Search and Filter Projects
               </h3>
 
               <p className="mt-0.5 text-xs text-gray-500">
                 Search by project details or filter by status.
               </p>
+
             </div>
 
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+
               <div className="min-w-0 md:col-span-2">
+
                 <label className="mb-1.5 block text-xs font-semibold text-gray-700">
                   Search Projects
                 </label>
@@ -610,12 +721,16 @@ export default function ProjectsPage() {
                   type="text"
                   placeholder="Search title, description, location, or status..."
                   value={search}
-                  onChange={(e) => setSearch(e.target.value)}
+                  onChange={(e) =>
+                    setSearch(e.target.value)
+                  }
                   className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none placeholder:text-gray-400 transition focus:border-[#123B5D] focus:ring-2 focus:ring-[#123B5D]/10"
                 />
+
               </div>
 
               <div className="min-w-0">
+
                 <label className="mb-1.5 block text-xs font-semibold text-gray-700">
                   Status
                 </label>
@@ -627,7 +742,10 @@ export default function ProjectsPage() {
                   }
                   className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-800 outline-none transition focus:border-[#123B5D] focus:ring-2 focus:ring-[#123B5D]/10"
                 >
-                  <option value="ALL">All Statuses</option>
+
+                  <option value="ALL">
+                    All Statuses
+                  </option>
 
                   {statuses.map((item) => (
                     <option
@@ -637,29 +755,58 @@ export default function ProjectsPage() {
                       {item.label}
                     </option>
                   ))}
+
                 </select>
+
               </div>
+
             </div>
+
           </div>
+
         </div>
 
-        {/* Projects Table */}
-        <div className="min-w-0 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-          <div className="border-b border-gray-200 px-4 py-3">
-            <h3 className="text-base font-bold text-[#123B5D]">
-              Project Records
-            </h3>
+        {/* PROJECT RECORDS */}
 
-            <p className="mt-0.5 text-xs text-gray-500">
-              {filteredProjects.length} project
-              {filteredProjects.length !== 1 ? "s" : ""} found
-            </p>
+        <div className="min-w-0 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+
+          <div className="flex flex-col gap-1 border-b border-gray-200 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+
+            <div>
+
+              <h3 className="text-base font-bold text-[#123B5D]">
+                Project Records
+              </h3>
+
+              <p className="mt-0.5 text-xs text-gray-500">
+                {filteredProjects.length} project
+                {filteredProjects.length !== 1
+                  ? "s"
+                  : ""}{" "}
+                found
+              </p>
+
+            </div>
+
+            {!loading && projects.length > 0 && (
+              <div className="text-xs font-medium text-gray-500">
+                Total records:{" "}
+                <span className="font-bold text-[#123B5D]">
+                  {projects.length}
+                </span>
+              </div>
+            )}
+
           </div>
 
           <div className="max-w-full overflow-x-auto">
+
             <table className="w-full min-w-[850px]">
+
               <thead className="bg-[#123B5D] text-white">
+
                 <tr>
+
                   <th className="px-3 py-3 text-left text-[11px] font-semibold">
                     Project
                   </th>
@@ -679,64 +826,86 @@ export default function ProjectsPage() {
                   <th className="px-3 py-3 text-right text-[11px] font-semibold">
                     Actions
                   </th>
+
                 </tr>
+
               </thead>
 
               <tbody className="divide-y divide-gray-100">
+
                 {filteredProjects.map((project) => (
+
                   <tr
                     key={project.id}
-                    className="transition hover:bg-gray-50"
+                    className="transition hover:bg-[#F8FAFC]"
                   >
-                    <td className="max-w-sm px-3 py-3 align-top">
-                      <div>
-                        <p className="text-sm font-semibold text-gray-800">
-                          {project.title}
-                        </p>
 
-                        <p className="mt-0.5 line-clamp-2 text-xs text-gray-500">
-                          {project.description}
-                        </p>
-                      </div>
+                    <td className="max-w-sm px-3 py-4 align-top">
+
+                      <p className="text-sm font-semibold text-gray-800">
+                        {project.title}
+                      </p>
+
+                      <p className="mt-1 line-clamp-2 text-xs leading-5 text-gray-500">
+                        {project.description}
+                      </p>
+
                     </td>
 
-                    <td className="px-3 py-3 align-top">
+                    <td className="px-3 py-4 align-top">
+
                       <span className="text-xs font-medium text-[#123B5D]">
                         {project.location}
                       </span>
+
                     </td>
 
-                    <td className="px-3 py-3 align-top">
+                    <td className="px-3 py-4 align-top">
+
                       <span
                         className={`inline-flex rounded-full px-2.5 py-1 text-[11px] font-semibold ${getStatusClass(
                           project.status
                         )}`}
                       >
-                        {getStatusLabel(project.status)}
+                        {getStatusLabel(
+                          project.status
+                        )}
                       </span>
+
                     </td>
 
-                    <td className="whitespace-nowrap px-3 py-3 align-top text-xs text-gray-600">
-                      <div className="space-y-0.5">
+                    <td className="whitespace-nowrap px-3 py-4 align-top text-xs text-gray-600">
+
+                      <div className="space-y-1">
+
                         <p>
-                          <span className="font-semibold">
+                          <span className="font-semibold text-gray-700">
                             Start:
                           </span>{" "}
-                          {formatDate(project.startDate)}
+                          {formatDate(
+                            project.startDate
+                          )}
                         </p>
 
                         <p>
-                          <span className="font-semibold">
+                          <span className="font-semibold text-gray-700">
                             End:
                           </span>{" "}
-                          {formatDate(project.endDate)}
+                          {formatDate(
+                            project.endDate
+                          )}
                         </p>
+
                       </div>
+
                     </td>
 
-                    <td className="px-3 py-3 align-top">
+                    <td className="px-3 py-4 align-top">
+
                       <div className="flex justify-end gap-1.5">
+
                         <button
+                          type="button"
                           onClick={() =>
                             openEditForm(project)
                           }
@@ -746,6 +915,7 @@ export default function ProjectsPage() {
                         </button>
 
                         <button
+                          type="button"
                           onClick={() =>
                             deleteProject(project.id)
                           }
@@ -753,27 +923,56 @@ export default function ProjectsPage() {
                         >
                           Delete
                         </button>
+
                       </div>
+
                     </td>
+
                   </tr>
+
                 ))}
+
               </tbody>
+
             </table>
+
           </div>
 
           {loading && (
-            <div className="p-8 text-center text-sm text-gray-500">
-              Loading projects...
+            <div className="p-10 text-center">
+
+              <div className="mx-auto h-7 w-7 animate-spin rounded-full border-2 border-gray-200 border-t-[#123B5D]" />
+
+              <p className="mt-3 text-sm text-gray-500">
+                Loading projects...
+              </p>
+
             </div>
           )}
 
-          {!loading && filteredProjects.length === 0 && (
-            <div className="p-8 text-center text-sm text-gray-500">
-              No projects found.
-            </div>
-          )}
+          {!loading &&
+            filteredProjects.length === 0 && (
+              <div className="p-10 text-center">
+
+                <div className="text-3xl">
+                  📁
+                </div>
+
+                <h4 className="mt-3 text-sm font-semibold text-[#123B5D]">
+                  No projects found
+                </h4>
+
+                <p className="mt-1 text-xs text-gray-500">
+                  Try changing your search or status filter.
+                </p>
+
+              </div>
+            )}
+
         </div>
+
       </section>
+
     </main>
   );
 }

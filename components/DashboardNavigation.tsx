@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -23,7 +22,7 @@ const navigationItems = [
     permission: null,
   },
   {
-    label: "Users",
+    label: "User Management",
     href: "/dashboard/users",
     icon: "👥",
     permission: "users",
@@ -33,6 +32,12 @@ const navigationItems = [
     href: "/dashboard/services",
     icon: "⚙",
     permission: "services",
+  },
+  {
+    label: "Service Requests",
+    href: "/dashboard/service-requests",
+    icon: "📋",
+    permission: "service-requests",
   },
   {
     label: "Projects",
@@ -73,15 +78,16 @@ export default function DashboardNavigation({
 
   const permissions = getRolePermissions(user.role);
 
-  const visibleNavigationItems = navigationItems.filter((item) => {
-    if (item.permission === null) {
-      return true;
-    }
+  const visibleNavigationItems =
+    navigationItems.filter((item) => {
+      if (item.permission === null) {
+        return true;
+      }
 
-    return permissions.includes(
-      item.permission as (typeof permissions)[number]
-    );
-  });
+      return permissions.includes(
+        item.permission as (typeof permissions)[number]
+      );
+    });
 
   const isActive = (href: string) => {
     if (href === "/dashboard") {
@@ -93,13 +99,14 @@ export default function DashboardNavigation({
 
   return (
     <>
-      {/* Desktop Sidebar */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-72 border-r border-white/10 bg-[#071F33] text-white lg:block">
         <div className="flex h-full flex-col">
 
-          {/* Logo / Brand */}
           <div className="border-b border-white/10 px-6 py-6">
-            <Link href="/dashboard" className="flex items-center gap-3">
+            <Link
+              href="/dashboard"
+              className="flex items-center gap-3"
+            >
               <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl border-2 border-[#D4A72C] bg-white shadow-lg">
                 <img
                   src="/images/ethiopia.jpg"
@@ -120,10 +127,8 @@ export default function DashboardNavigation({
             </Link>
           </div>
 
-          {/* User Information */}
           <div className="border-b border-white/10 px-6 py-5">
             <div className="flex items-center gap-3">
-
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#D4A72C] font-bold text-[#071F33]">
                 {user.name?.charAt(0).toUpperCase() || "U"}
               </div>
@@ -138,22 +143,20 @@ export default function DashboardNavigation({
                 </p>
 
                 <span className="mt-1 inline-block rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#D4A72C]">
-                  {user.role}
+                  {user.role === "SUPER_ADMIN"
+                    ? "Super Admin"
+                    : user.role}
                 </span>
               </div>
-
             </div>
           </div>
 
-          {/* Navigation */}
           <nav className="flex-1 overflow-y-auto px-4 py-5">
-
             <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-white/35">
               Main Navigation
             </p>
 
             <div className="space-y-1">
-
               {visibleNavigationItems.map((item) => {
                 const active = isActive(item.href);
 
@@ -168,7 +171,7 @@ export default function DashboardNavigation({
                     }`}
                   >
                     <span
-                      className={`flex h-8 w-8 items-center justify-center rounded-lg text-base ${
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-base ${
                         active
                           ? "bg-[#071F33]/10"
                           : "bg-white/5 group-hover:bg-white/10"
@@ -177,39 +180,38 @@ export default function DashboardNavigation({
                       {item.icon}
                     </span>
 
-                    <span>{item.label}</span>
+                    <span className="truncate">
+                      {item.label}
+                    </span>
 
                     {active && (
-                      <span className="ml-auto h-2 w-2 rounded-full bg-[#071F33]" />
+                      <span className="ml-auto h-2 w-2 shrink-0 rounded-full bg-[#071F33]" />
                     )}
                   </Link>
                 );
               })}
-
             </div>
           </nav>
 
-          {/* Back to Website */}
           <div className="border-t border-white/10 p-4">
             <Link
               href="/"
               className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-white/60 transition hover:bg-white/10 hover:text-white"
             >
               <span>←</span>
+
               <span>Back to Website</span>
             </Link>
           </div>
-
         </div>
       </aside>
 
-      {/* Mobile Header */}
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#071F33] text-white lg:hidden">
-
         <div className="flex items-center justify-between px-4 py-4">
-
-          <Link href="/dashboard" className="flex items-center gap-3">
-
+          <Link
+            href="/dashboard"
+            className="flex items-center gap-3"
+          >
             <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg border border-[#D4A72C] bg-white">
               <img
                 src="/images/ethiopia.jpg"
@@ -227,7 +229,6 @@ export default function DashboardNavigation({
                 Administration Portal
               </p>
             </div>
-
           </Link>
 
           <Link
@@ -236,14 +237,10 @@ export default function DashboardNavigation({
           >
             Dashboard
           </Link>
-
         </div>
 
-        {/* Mobile Navigation */}
         <div className="border-t border-white/10 px-3 py-3">
-
           <div className="flex gap-2 overflow-x-auto pb-1">
-
             {visibleNavigationItems.map((item) => {
               const active = isActive(item.href);
 
@@ -258,13 +255,12 @@ export default function DashboardNavigation({
                   }`}
                 >
                   <span>{item.icon}</span>
+
                   <span>{item.label}</span>
                 </Link>
               );
             })}
-
           </div>
-
         </div>
       </header>
     </>

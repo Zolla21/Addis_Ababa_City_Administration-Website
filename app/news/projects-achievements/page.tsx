@@ -7,10 +7,13 @@ import { useEffect, useState } from "react";
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { getLocalizedTitle, useSiteLanguage } from "@/components/LanguageProvider";
 
 type NewsItem = {
   id: number;
   title: string;
+  titleAmharic?: string | null;
+  titleOromo?: string | null;
   content: string;
   image?: string | null;
   imageDescription?: string | null;
@@ -22,6 +25,7 @@ type NewsItem = {
 };
 
 export default function ProjectsAchievementsPage() {
+  const { language } = useSiteLanguage();
   const [news, setNews] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -273,7 +277,7 @@ export default function ProjectsAchievementsPage() {
                           src={item.image}
                           alt={
                             item.imageDescription ||
-                            item.title
+                            getLocalizedTitle(item, language)
                           }
                           fill
                           sizes="(max-width: 1024px) 100vw, 360px"
@@ -319,7 +323,7 @@ export default function ProjectsAchievementsPage() {
 
                       {/* Title */}
                       <h3 className="mt-4 text-2xl font-bold leading-tight text-[#123B5D]">
-                        {item.title}
+                        {getLocalizedTitle(item, language)}
                       </h3>
 
                       {/* Excerpt */}

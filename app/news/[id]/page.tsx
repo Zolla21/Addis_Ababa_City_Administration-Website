@@ -4,10 +4,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { getLocalizedTitle, useSiteLanguage } from "@/components/LanguageProvider";
 
 type NewsItem = {
   id: number;
   title: string;
+  titleAmharic?: string | null;
+  titleOromo?: string | null;
   content: string;
   image?: string | null;
   imageDescription?: string | null;
@@ -23,6 +26,7 @@ export default function NewsDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const { language } = useSiteLanguage();
   const [news, setNews] = useState<NewsItem | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -146,7 +150,7 @@ export default function NewsDetailPage({
           </div>
 
           <h1 className="mt-5 max-w-5xl text-3xl font-extrabold leading-tight text-white md:text-4xl lg:text-5xl">
-            {news.title}
+            {getLocalizedTitle(news, language)}
           </h1>
         </div>
       </section>
@@ -161,7 +165,7 @@ export default function NewsDetailPage({
                 <div className="relative h-[280px] w-full bg-gray-100 sm:h-[360px] md:h-[460px] lg:h-[520px]">
                   <Image
                     src={news.image}
-                    alt={news.imageDescription || news.title}
+                    alt={news.imageDescription || getLocalizedTitle(news, language)}
                     fill
                     priority
                     className="object-cover"

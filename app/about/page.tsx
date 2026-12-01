@@ -265,7 +265,7 @@ return ( <main className="min-h-screen bg-white"> <Header />
             </h2>
 
             <p className="mt-6 text-base leading-relaxed text-gray-600">
-              Addis Ababa serves as Ethiopia's political, economic,
+              Addis Ababa serves as Ethiopias political, economic,
               cultural, and diplomatic center. The city continues to grow
               while working to improve infrastructure, public services,
               investment opportunities, and the well-being of its

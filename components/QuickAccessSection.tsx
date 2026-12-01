@@ -1,40 +1,66 @@
 
+"use client";
+
 import Link from "next/link";
+import { useSiteLanguage } from "./LanguageProvider";
 
 const quickLinks = [
   {
     title: "Online Services",
+    titleAm: "የመስመር ላይ አገልግሎቶች",
+    titleOr: "Tajaajiloota Toora Interneetii",
     description: "Access digital government services quickly and conveniently.",
+    descriptionAm: "የመንግሥት ዲጂታል አገልግሎቶችን በፍጥነትና በቀላሉ ያግኙ።",
+    descriptionOr: "Tajaajiloota dijitaalaa mootummaa saffisaa fi salphaa ta'een argadhaa.",
     href: "/services/online",
     icon: "💻",
   },
   {
     title: "Public Notices",
+    titleAm: "የህዝብ ማስታወቂያዎች",
+    titleOr: "Beeksisota Ummataa",
     description: "View important notices and official public information.",
+    descriptionAm: "አስፈላጊ ማስታወቂያዎችን እና ይፋዊ የህዝብ መረጃዎችን ይመልከቱ።",
+    descriptionOr: "Beeksisota barbaachisoo fi odeeffannoo uummataa idilee ilaalaa.",
     href: "/notice",
     icon: "📢",
   },
   {
     title: "Tenders",
+    titleAm: "ጨረታዎች",
+    titleOr: "Dorgommii Bittaa",
     description: "Find current procurement opportunities and tender notices.",
+    descriptionAm: "ወቅታዊ የግዥ ዕድሎችን እና የጨረታ ማስታወቂያዎችን ያግኙ።",
+    descriptionOr: "Carraawwan bittaa fi beeksisota dorgommii yeroo ammaa jiru argadhaa.",
     href: "/notice/tenders",
     icon: "📋",
   },
   {
     title: "Vacancies",
+    titleAm: "የሥራ ዕድሎች",
+    titleOr: "Carraawwan Hojii",
     description: "Explore current employment opportunities from the city.",
+    descriptionAm: "ከከተማው የቀረቡ ወቅታዊ የሥራ ዕድሎችን ይመልከቱ።",
+    descriptionOr: "Carraawwan hojii magaalaan dhiheessite ilaalaa.",
     href: "/notice/vacancies",
     icon: "👥",
   },
   {
     title: "Contact Us",
+    titleAm: "ያግኙን",
+    titleOr: "Nu Quunnamaa",
     description: "Get in touch with Addis Ababa City Administration.",
+    descriptionAm: "ከአዲስ አበባ ከተማ አስተዳደር ጋር ይገናኙ።",
+    descriptionOr: "Bulchiinsa Magaalaa Finfinnee waliin quunnamaa.",
     href: "/contact#contact-information",
     icon: "☎️",
   },
 ];
 
 export default function QuickAccessSection() {
+  const { language } = useSiteLanguage();
+  const amharic = language === "am";
+  const oromo = language === "om";
   return (
     <section className="border-b border-gray-100 bg-white">
 
@@ -60,12 +86,12 @@ export default function QuickAccessSection() {
 
               {/* Title */}
               <h3 className="text-base font-bold text-[#123B5D] transition-colors duration-300 group-hover:text-[#D4A72C]">
-                {item.title}
+                {oromo ? item.titleOr : amharic ? item.titleAm : item.title}
               </h3>
 
               {/* Description */}
               <p className="mt-2 text-xs leading-relaxed text-gray-500">
-                {item.description}
+                {oromo ? item.descriptionOr : amharic ? item.descriptionAm : item.description}
               </p>
 
               {/* Arrow */}

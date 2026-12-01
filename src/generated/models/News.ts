@@ -37,6 +37,8 @@ export type NewsSumAggregateOutputType = {
 export type NewsMinAggregateOutputType = {
   id: number | null
   title: string | null
+  titleAmharic: string | null
+  titleOromo: string | null
   content: string | null
   image: string | null
   imageDescription: string | null
@@ -51,6 +53,8 @@ export type NewsMinAggregateOutputType = {
 export type NewsMaxAggregateOutputType = {
   id: number | null
   title: string | null
+  titleAmharic: string | null
+  titleOromo: string | null
   content: string | null
   image: string | null
   imageDescription: string | null
@@ -65,6 +69,8 @@ export type NewsMaxAggregateOutputType = {
 export type NewsCountAggregateOutputType = {
   id: number
   title: number
+  titleAmharic: number
+  titleOromo: number
   content: number
   image: number
   imageDescription: number
@@ -89,6 +95,8 @@ export type NewsSumAggregateInputType = {
 export type NewsMinAggregateInputType = {
   id?: true
   title?: true
+  titleAmharic?: true
+  titleOromo?: true
   content?: true
   image?: true
   imageDescription?: true
@@ -103,6 +111,8 @@ export type NewsMinAggregateInputType = {
 export type NewsMaxAggregateInputType = {
   id?: true
   title?: true
+  titleAmharic?: true
+  titleOromo?: true
   content?: true
   image?: true
   imageDescription?: true
@@ -117,6 +127,8 @@ export type NewsMaxAggregateInputType = {
 export type NewsCountAggregateInputType = {
   id?: true
   title?: true
+  titleAmharic?: true
+  titleOromo?: true
   content?: true
   image?: true
   imageDescription?: true
@@ -218,6 +230,8 @@ export type NewsGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type NewsGroupByOutputType = {
   id: number
   title: string
+  titleAmharic: string | null
+  titleOromo: string | null
   content: string
   image: string | null
   imageDescription: string | null
@@ -255,6 +269,8 @@ export type NewsWhereInput = {
   NOT?: Prisma.NewsWhereInput | Prisma.NewsWhereInput[]
   id?: Prisma.IntFilter<"News"> | number
   title?: Prisma.StringFilter<"News"> | string
+  titleAmharic?: Prisma.StringNullableFilter<"News"> | string | null
+  titleOromo?: Prisma.StringNullableFilter<"News"> | string | null
   content?: Prisma.StringFilter<"News"> | string
   image?: Prisma.StringNullableFilter<"News"> | string | null
   imageDescription?: Prisma.StringNullableFilter<"News"> | string | null
@@ -269,6 +285,8 @@ export type NewsWhereInput = {
 export type NewsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  titleAmharic?: Prisma.SortOrderInput | Prisma.SortOrder
+  titleOromo?: Prisma.SortOrderInput | Prisma.SortOrder
   content?: Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   imageDescription?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -286,6 +304,8 @@ export type NewsWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.NewsWhereInput[]
   NOT?: Prisma.NewsWhereInput | Prisma.NewsWhereInput[]
   title?: Prisma.StringFilter<"News"> | string
+  titleAmharic?: Prisma.StringNullableFilter<"News"> | string | null
+  titleOromo?: Prisma.StringNullableFilter<"News"> | string | null
   content?: Prisma.StringFilter<"News"> | string
   image?: Prisma.StringNullableFilter<"News"> | string | null
   imageDescription?: Prisma.StringNullableFilter<"News"> | string | null
@@ -300,6 +320,8 @@ export type NewsWhereUniqueInput = Prisma.AtLeast<{
 export type NewsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  titleAmharic?: Prisma.SortOrderInput | Prisma.SortOrder
+  titleOromo?: Prisma.SortOrderInput | Prisma.SortOrder
   content?: Prisma.SortOrder
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   imageDescription?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -322,6 +344,8 @@ export type NewsScalarWhereWithAggregatesInput = {
   NOT?: Prisma.NewsScalarWhereWithAggregatesInput | Prisma.NewsScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"News"> | number
   title?: Prisma.StringWithAggregatesFilter<"News"> | string
+  titleAmharic?: Prisma.StringNullableWithAggregatesFilter<"News"> | string | null
+  titleOromo?: Prisma.StringNullableWithAggregatesFilter<"News"> | string | null
   content?: Prisma.StringWithAggregatesFilter<"News"> | string
   image?: Prisma.StringNullableWithAggregatesFilter<"News"> | string | null
   imageDescription?: Prisma.StringNullableWithAggregatesFilter<"News"> | string | null
@@ -335,6 +359,8 @@ export type NewsScalarWhereWithAggregatesInput = {
 
 export type NewsCreateInput = {
   title: string
+  titleAmharic?: string | null
+  titleOromo?: string | null
   content: string
   image?: string | null
   imageDescription?: string | null
@@ -349,6 +375,8 @@ export type NewsCreateInput = {
 export type NewsUncheckedCreateInput = {
   id?: number
   title: string
+  titleAmharic?: string | null
+  titleOromo?: string | null
   content: string
   image?: string | null
   imageDescription?: string | null
@@ -362,6 +390,8 @@ export type NewsUncheckedCreateInput = {
 
 export type NewsUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  titleAmharic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleOromo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -376,6 +406,8 @@ export type NewsUpdateInput = {
 export type NewsUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  titleAmharic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleOromo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -390,6 +422,8 @@ export type NewsUncheckedUpdateInput = {
 export type NewsCreateManyInput = {
   id?: number
   title: string
+  titleAmharic?: string | null
+  titleOromo?: string | null
   content: string
   image?: string | null
   imageDescription?: string | null
@@ -403,6 +437,8 @@ export type NewsCreateManyInput = {
 
 export type NewsUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  titleAmharic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleOromo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -417,6 +453,8 @@ export type NewsUpdateManyMutationInput = {
 export type NewsUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  titleAmharic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleOromo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   content?: Prisma.StringFieldUpdateOperationsInput | string
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -431,6 +469,8 @@ export type NewsUncheckedUpdateManyInput = {
 export type NewsCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  titleAmharic?: Prisma.SortOrder
+  titleOromo?: Prisma.SortOrder
   content?: Prisma.SortOrder
   image?: Prisma.SortOrder
   imageDescription?: Prisma.SortOrder
@@ -449,6 +489,8 @@ export type NewsAvgOrderByAggregateInput = {
 export type NewsMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  titleAmharic?: Prisma.SortOrder
+  titleOromo?: Prisma.SortOrder
   content?: Prisma.SortOrder
   image?: Prisma.SortOrder
   imageDescription?: Prisma.SortOrder
@@ -463,6 +505,8 @@ export type NewsMaxOrderByAggregateInput = {
 export type NewsMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  titleAmharic?: Prisma.SortOrder
+  titleOromo?: Prisma.SortOrder
   content?: Prisma.SortOrder
   image?: Prisma.SortOrder
   imageDescription?: Prisma.SortOrder
@@ -483,6 +527,8 @@ export type NewsSumOrderByAggregateInput = {
 export type NewsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
+  titleAmharic?: boolean
+  titleOromo?: boolean
   content?: boolean
   image?: boolean
   imageDescription?: boolean
@@ -497,6 +543,8 @@ export type NewsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type NewsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
+  titleAmharic?: boolean
+  titleOromo?: boolean
   content?: boolean
   image?: boolean
   imageDescription?: boolean
@@ -511,6 +559,8 @@ export type NewsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 export type NewsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
+  titleAmharic?: boolean
+  titleOromo?: boolean
   content?: boolean
   image?: boolean
   imageDescription?: boolean
@@ -525,6 +575,8 @@ export type NewsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 export type NewsSelectScalar = {
   id?: boolean
   title?: boolean
+  titleAmharic?: boolean
+  titleOromo?: boolean
   content?: boolean
   image?: boolean
   imageDescription?: boolean
@@ -536,7 +588,7 @@ export type NewsSelectScalar = {
   updatedAt?: boolean
 }
 
-export type NewsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "content" | "image" | "imageDescription" | "video" | "category" | "status" | "publishedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["news"]>
+export type NewsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "titleAmharic" | "titleOromo" | "content" | "image" | "imageDescription" | "video" | "category" | "status" | "publishedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["news"]>
 
 export type $NewsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "News"
@@ -544,6 +596,8 @@ export type $NewsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     title: string
+    titleAmharic: string | null
+    titleOromo: string | null
     content: string
     image: string | null
     imageDescription: string | null
@@ -978,6 +1032,8 @@ export interface Prisma__NewsClient<T, Null = never, ExtArgs extends runtime.Typ
 export interface NewsFieldRefs {
   readonly id: Prisma.FieldRef<"News", 'Int'>
   readonly title: Prisma.FieldRef<"News", 'String'>
+  readonly titleAmharic: Prisma.FieldRef<"News", 'String'>
+  readonly titleOromo: Prisma.FieldRef<"News", 'String'>
   readonly content: Prisma.FieldRef<"News", 'String'>
   readonly image: Prisma.FieldRef<"News", 'String'>
   readonly imageDescription: Prisma.FieldRef<"News", 'String'>

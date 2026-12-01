@@ -81,6 +81,8 @@ export async function POST(request: Request) {
     const body = await request.json();
 
     const title = body.title?.trim();
+    const titleAmharic = body.titleAmharic?.trim() || null;
+    const titleOromo = body.titleOromo?.trim() || null;
     const description = body.description?.trim();
     const location = body.location?.trim();
     const status = body.status?.trim();
@@ -150,6 +152,8 @@ export async function POST(request: Request) {
     const project = await prisma.project.create({
       data: {
         title,
+        titleAmharic,
+        titleOromo,
         description,
         location,
         status,
@@ -191,6 +195,8 @@ export async function PUT(request: Request) {
 
     const id = Number(body.id);
     const title = body.title?.trim();
+    const titleAmharic = body.titleAmharic?.trim() || null;
+    const titleOromo = body.titleOromo?.trim() || null;
     const description = body.description?.trim();
     const location = body.location?.trim();
     const status = body.status?.trim();
@@ -279,6 +285,8 @@ export async function PUT(request: Request) {
       },
       data: {
         title,
+        titleAmharic,
+        titleOromo,
         description,
         location,
         status,

@@ -1,8 +1,14 @@
+"use client";
+
 import Link from "next/link";
+import { useSiteLanguage } from "./LanguageProvider";
 
 export default function CitizenCTASection() {
+  const { language } = useSiteLanguage();
+  const amharic = language === "am";
+  const oromo = language === "om";
   return (
-    <section className="bg-white py-20">
+    <section id="contact" className="scroll-mt-6 bg-white py-20">
 
       <div className="mx-auto max-w-7xl px-6">
 
@@ -22,19 +28,21 @@ export default function CitizenCTASection() {
                 <div className="h-px w-10 bg-[#D4A72C]" />
 
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#D4A72C]">
-                  Citizen First
+                  {oromo ? "Lammiilee Dursa" : amharic ? "ዜጋ ቅድሚያ" : "Citizen First"}
                 </p>
 
               </div>
 
               <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-white md:text-4xl">
-                Connect With Your City
+                {oromo ? "Magaalaa Keessan Waliin Wal Quunnamaa" : amharic ? "ከከተማዎ ጋር ይገናኙ" : "Connect With Your City"}
               </h2>
 
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">
-                Access government services, find important information, and
-                connect with Addis Ababa City Administration through our
-                citizen-focused digital services.
+                {oromo
+                  ? "Tajaajiloota mootummaa argadhaa, odeeffannoo barbaachisaa barbaadaa, akkasumas tajaajiloota dijitaalaa lammiilee irratti xiyyeeffatan keenya fayyadamuun Bulchiinsa Magaalaa Finfinnee waliin wal quunnamaa."
+                  : amharic
+                  ? "የመንግሥት አገልግሎቶችን ያግኙ፣ አስፈላጊ መረጃዎችን ይፈልጉ እና በዜጎች ላይ ባተኮሩ ዲጂታል አገልግሎቶቻችን ከአዲስ አበባ ከተማ አስተዳደር ጋር ይገናኙ።"
+                  : "Access government services, find important information, and connect with Addis Ababa City Administration through our citizen-focused digital services."}
               </p>
 
               {/* Highlights */}
@@ -42,17 +50,17 @@ export default function CitizenCTASection() {
 
                 <div className="flex items-center gap-2 text-sm text-white/80">
                   <span className="text-[#D4A72C]">✓</span>
-                  Digital Services
+                  {oromo ? "Tajaajiloota Dijitaalaa" : amharic ? "ዲጂታል አገልግሎቶች" : "Digital Services"}
                 </div>
 
                 <div className="flex items-center gap-2 text-sm text-white/80">
                   <span className="text-[#D4A72C]">✓</span>
-                  Public Information
+                  {oromo ? "Odeeffannoo Ummataa" : amharic ? "የህዝብ መረጃ" : "Public Information"}
                 </div>
 
                 <div className="flex items-center gap-2 text-sm text-white/80">
                   <span className="text-[#D4A72C]">✓</span>
-                  Citizen Support
+                  {oromo ? "Deeggarsa Lammiilee" : amharic ? "የዜጎች ድጋፍ" : "Citizen Support"}
                 </div>
 
               </div>
@@ -66,7 +74,7 @@ export default function CitizenCTASection() {
                 href="/services"
                 className="inline-flex min-w-[180px] items-center justify-center gap-2 rounded-md bg-[#D4A72C] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#B98F20] hover:shadow-xl"
               >
-                Explore Services
+                {oromo ? "Tajaajiloota Ilaalaa" : amharic ? "አገልግሎቶችን ይመልከቱ" : "Explore Services"}
                 <span>→</span>
               </Link>
 
@@ -74,7 +82,7 @@ export default function CitizenCTASection() {
                 href="/contact#contact-information"
                 className="inline-flex min-w-[180px] items-center justify-center gap-2 rounded-md border border-white/40 bg-white/5 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#123B5D]"
               >
-                Contact Us
+                {oromo ? "Nu Quunnamaa" : amharic ? "ያግኙን" : "Contact Us"}
                 <span>→</span>
               </Link>
 

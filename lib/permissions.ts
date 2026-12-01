@@ -1,4 +1,3 @@
-
 export type UserRole =
   | "SUPER_ADMIN"
   | "PROJECT_MANAGER"
@@ -8,6 +7,7 @@ export type UserRole =
 export type Permission =
   | "users"
   | "services"
+  | "service-requests"
   | "projects"
   | "news"
   | "reports"
@@ -18,6 +18,7 @@ const rolePermissions: Record<UserRole, Permission[]> = {
   SUPER_ADMIN: [
     "users",
     "services",
+    "service-requests",
     "projects",
     "news",
     "reports",
@@ -39,6 +40,7 @@ const rolePermissions: Record<UserRole, Permission[]> = {
 
   SERVICE_OFFICER: [
     "services",
+    "service-requests",
     "reports",
     "contact-messages",
   ],
@@ -48,18 +50,33 @@ export function hasPermission(
   role: string,
   permission: Permission
 ): boolean {
-  if (!Object.prototype.hasOwnProperty.call(rolePermissions, role)) {
+  if (
+    !Object.prototype.hasOwnProperty.call(
+      rolePermissions,
+      role
+    )
+  ) {
     return false;
   }
 
-  return rolePermissions[role as UserRole].includes(permission);
+  return rolePermissions[
+    role as UserRole
+  ].includes(permission);
 }
 
-export function getRolePermissions(role: string): Permission[] {
-  if (!Object.prototype.hasOwnProperty.call(rolePermissions, role)) {
+export function getRolePermissions(
+  role: string
+): Permission[] {
+  if (
+    !Object.prototype.hasOwnProperty.call(
+      rolePermissions,
+      role
+    )
+  ) {
     return [];
   }
 
-  return rolePermissions[role as UserRole];
+  return rolePermissions[
+    role as UserRole
+  ];
 }
-

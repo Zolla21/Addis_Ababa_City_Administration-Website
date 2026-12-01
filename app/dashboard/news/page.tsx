@@ -1,11 +1,13 @@
-
 "use client";
 
 import { ChangeEvent, FormEvent, useEffect, useState } from "react";
+import DashboardPageHeader from "@/components/DashboardPageHeader";
 
 type NewsItem = {
   id: number;
   title: string;
+  titleAmharic: string | null;
+  titleOromo: string | null;
   content: string;
   image: string | null;
   imageDescription: string | null;
@@ -36,6 +38,8 @@ export default function NewsManagementPage() {
   const [editingId, setEditingId] = useState<number | null>(null);
 
   const [title, setTitle] = useState("");
+  const [titleAmharic, setTitleAmharic] = useState("");
+  const [titleOromo, setTitleOromo] = useState("");
   const [content, setContent] = useState("");
   const [category, setCategory] = useState("General News");
   const [status, setStatus] = useState("DRAFT");
@@ -86,6 +90,8 @@ export default function NewsManagementPage() {
 
   function resetForm() {
     setTitle("");
+    setTitleAmharic("");
+    setTitleOromo("");
     setContent("");
     setCategory("General News");
     setStatus("DRAFT");
@@ -113,10 +119,14 @@ export default function NewsManagementPage() {
   function openEditForm(item: NewsItem) {
     setEditingId(item.id);
     setTitle(item.title);
+    setTitleAmharic(item.titleAmharic || "");
+    setTitleOromo(item.titleOromo || "");
     setContent(item.content);
 
     setCategory(
-      categories.includes(item.category) ? item.category : "General News"
+      categories.includes(item.category)
+        ? item.category
+        : "General News"
     );
 
     setStatus(item.status);
@@ -292,6 +302,8 @@ export default function NewsManagementPage() {
     try {
       const payload = {
         title: title.trim(),
+        titleAmharic: titleAmharic.trim() || null,
+        titleOromo: titleOromo.trim() || null,
         content: content.trim(),
         image: image || null,
         imageDescription: imageDescription.trim() || null,
@@ -380,10 +392,12 @@ export default function NewsManagementPage() {
       item.category.toLowerCase().includes(search.toLowerCase());
 
     const categoryMatch =
-      categoryFilter === "ALL" || item.category === categoryFilter;
+      categoryFilter === "ALL" ||
+      item.category === categoryFilter;
 
     const statusMatch =
-      statusFilter === "ALL" || item.status === statusFilter;
+      statusFilter === "ALL" ||
+      item.status === statusFilter;
 
     return searchMatch && categoryMatch && statusMatch;
   });
@@ -409,17 +423,26 @@ export default function NewsManagementPage() {
   }
 
   return (
-    <div className="w-full min-w-0 overflow-x-hidden">
-      <div className="w-full min-w-0">
-        {/* Header */}
+    <main className="w-full min-w-0 overflow-x-hidden">
+      <DashboardPageHeader
+        title="News Management"
+        description="Create, manage, publish and organize city news."
+      />
+
+      <div className="w-full min-w-0 py-5">
+        {/* Page Actions */}
         <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
-            <h1 className="text-2xl font-bold text-[#123B5D]">
-              News Management
-            </h1>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#D4A72C]">
+              News Administration
+            </p>
+
+            <h2 className="mt-1 text-xl font-bold text-[#123B5D]">
+              Manage City News
+            </h2>
 
             <p className="mt-1 text-xs text-gray-500 sm:text-sm">
-              Create, manage, publish and organize city news.
+              Create and maintain official city news, announcements and media.
             </p>
           </div>
 
@@ -510,6 +533,32 @@ export default function NewsManagementPage() {
                       ))}
                     </select>
                   </div>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-gray-700">
+                    News Title in Amharic (optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={titleAmharic}
+                    onChange={(e) => setTitleAmharic(e.target.value)}
+                    placeholder="የዜናውን ርዕስ በአማርኛ ያስገቡ"
+                    className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-900 outline-none transition focus:border-[#123B5D] focus:ring-2 focus:ring-[#123B5D]/10"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-gray-700">
+                    News Title in Afaan Oromo (optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={titleOromo}
+                    onChange={(e) => setTitleOromo(e.target.value)}
+                    placeholder="Mata-duree oduu Afaan Oromootiin galchi"
+                    className="h-10 w-full rounded-lg border border-gray-300 bg-white px-3 text-sm text-gray-900 outline-none transition focus:border-[#123B5D] focus:ring-2 focus:ring-[#123B5D]/10"
+                  />
                 </div>
 
                 {/* Content */}
@@ -697,7 +746,9 @@ export default function NewsManagementPage() {
 
                   <button
                     type="submit"
-                    disabled={imageUploading || videoUploading}
+                    disabled={
+                      imageUploading || videoUploading
+                    }
                     className="rounded-lg bg-[#123B5D] px-5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#0d2d46] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {imageUploading || videoUploading
@@ -969,6 +1020,6 @@ export default function NewsManagementPage() {
           )}
         </div>
       </div>
-    </div>
+    </main>
   );
 }

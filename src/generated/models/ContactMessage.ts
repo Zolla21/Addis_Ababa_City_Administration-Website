@@ -28,19 +28,32 @@ export type AggregateContactMessage = {
 
 export type ContactMessageAvgAggregateOutputType = {
   id: number | null
+  assignedTo: number | null
 }
 
 export type ContactMessageSumAggregateOutputType = {
   id: number | null
+  assignedTo: number | null
 }
 
 export type ContactMessageMinAggregateOutputType = {
   id: number | null
   name: string | null
+  organizationName: string | null
+  organizationType: string | null
   email: string | null
+  phone: string | null
+  requestType: string | null
+  service: string | null
   subject: string | null
   message: string | null
+  priority: string | null
+  preferredResponseMethod: string | null
   status: string | null
+  assignedDepartment: string | null
+  assignedTo: number | null
+  responseMessage: string | null
+  respondedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -48,10 +61,21 @@ export type ContactMessageMinAggregateOutputType = {
 export type ContactMessageMaxAggregateOutputType = {
   id: number | null
   name: string | null
+  organizationName: string | null
+  organizationType: string | null
   email: string | null
+  phone: string | null
+  requestType: string | null
+  service: string | null
   subject: string | null
   message: string | null
+  priority: string | null
+  preferredResponseMethod: string | null
   status: string | null
+  assignedDepartment: string | null
+  assignedTo: number | null
+  responseMessage: string | null
+  respondedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -59,10 +83,21 @@ export type ContactMessageMaxAggregateOutputType = {
 export type ContactMessageCountAggregateOutputType = {
   id: number
   name: number
+  organizationName: number
+  organizationType: number
   email: number
+  phone: number
+  requestType: number
+  service: number
   subject: number
   message: number
+  priority: number
+  preferredResponseMethod: number
   status: number
+  assignedDepartment: number
+  assignedTo: number
+  responseMessage: number
+  respondedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -71,19 +106,32 @@ export type ContactMessageCountAggregateOutputType = {
 
 export type ContactMessageAvgAggregateInputType = {
   id?: true
+  assignedTo?: true
 }
 
 export type ContactMessageSumAggregateInputType = {
   id?: true
+  assignedTo?: true
 }
 
 export type ContactMessageMinAggregateInputType = {
   id?: true
   name?: true
+  organizationName?: true
+  organizationType?: true
   email?: true
+  phone?: true
+  requestType?: true
+  service?: true
   subject?: true
   message?: true
+  priority?: true
+  preferredResponseMethod?: true
   status?: true
+  assignedDepartment?: true
+  assignedTo?: true
+  responseMessage?: true
+  respondedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -91,10 +139,21 @@ export type ContactMessageMinAggregateInputType = {
 export type ContactMessageMaxAggregateInputType = {
   id?: true
   name?: true
+  organizationName?: true
+  organizationType?: true
   email?: true
+  phone?: true
+  requestType?: true
+  service?: true
   subject?: true
   message?: true
+  priority?: true
+  preferredResponseMethod?: true
   status?: true
+  assignedDepartment?: true
+  assignedTo?: true
+  responseMessage?: true
+  respondedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -102,10 +161,21 @@ export type ContactMessageMaxAggregateInputType = {
 export type ContactMessageCountAggregateInputType = {
   id?: true
   name?: true
+  organizationName?: true
+  organizationType?: true
   email?: true
+  phone?: true
+  requestType?: true
+  service?: true
   subject?: true
   message?: true
+  priority?: true
+  preferredResponseMethod?: true
   status?: true
+  assignedDepartment?: true
+  assignedTo?: true
+  responseMessage?: true
+  respondedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -200,10 +270,21 @@ export type ContactMessageGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 export type ContactMessageGroupByOutputType = {
   id: number
   name: string
+  organizationName: string | null
+  organizationType: string | null
   email: string
+  phone: string | null
+  requestType: string
+  service: string | null
   subject: string
   message: string
+  priority: string
+  preferredResponseMethod: string | null
   status: string
+  assignedDepartment: string | null
+  assignedTo: number | null
+  responseMessage: string | null
+  respondedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: ContactMessageCountAggregateOutputType | null
@@ -234,10 +315,21 @@ export type ContactMessageWhereInput = {
   NOT?: Prisma.ContactMessageWhereInput | Prisma.ContactMessageWhereInput[]
   id?: Prisma.IntFilter<"ContactMessage"> | number
   name?: Prisma.StringFilter<"ContactMessage"> | string
+  organizationName?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  organizationType?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
   email?: Prisma.StringFilter<"ContactMessage"> | string
+  phone?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  requestType?: Prisma.StringFilter<"ContactMessage"> | string
+  service?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
   subject?: Prisma.StringFilter<"ContactMessage"> | string
   message?: Prisma.StringFilter<"ContactMessage"> | string
+  priority?: Prisma.StringFilter<"ContactMessage"> | string
+  preferredResponseMethod?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
   status?: Prisma.StringFilter<"ContactMessage"> | string
+  assignedDepartment?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  assignedTo?: Prisma.IntNullableFilter<"ContactMessage"> | number | null
+  responseMessage?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  respondedAt?: Prisma.DateTimeNullableFilter<"ContactMessage"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ContactMessage"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ContactMessage"> | Date | string
 }
@@ -245,10 +337,21 @@ export type ContactMessageWhereInput = {
 export type ContactMessageOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  organizationName?: Prisma.SortOrderInput | Prisma.SortOrder
+  organizationType?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestType?: Prisma.SortOrder
+  service?: Prisma.SortOrderInput | Prisma.SortOrder
   subject?: Prisma.SortOrder
   message?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
+  preferredResponseMethod?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  assignedDepartment?: Prisma.SortOrderInput | Prisma.SortOrder
+  assignedTo?: Prisma.SortOrderInput | Prisma.SortOrder
+  responseMessage?: Prisma.SortOrderInput | Prisma.SortOrder
+  respondedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -259,10 +362,21 @@ export type ContactMessageWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ContactMessageWhereInput[]
   NOT?: Prisma.ContactMessageWhereInput | Prisma.ContactMessageWhereInput[]
   name?: Prisma.StringFilter<"ContactMessage"> | string
+  organizationName?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  organizationType?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
   email?: Prisma.StringFilter<"ContactMessage"> | string
+  phone?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  requestType?: Prisma.StringFilter<"ContactMessage"> | string
+  service?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
   subject?: Prisma.StringFilter<"ContactMessage"> | string
   message?: Prisma.StringFilter<"ContactMessage"> | string
+  priority?: Prisma.StringFilter<"ContactMessage"> | string
+  preferredResponseMethod?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
   status?: Prisma.StringFilter<"ContactMessage"> | string
+  assignedDepartment?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  assignedTo?: Prisma.IntNullableFilter<"ContactMessage"> | number | null
+  responseMessage?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  respondedAt?: Prisma.DateTimeNullableFilter<"ContactMessage"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ContactMessage"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ContactMessage"> | Date | string
 }, "id">
@@ -270,10 +384,21 @@ export type ContactMessageWhereUniqueInput = Prisma.AtLeast<{
 export type ContactMessageOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  organizationName?: Prisma.SortOrderInput | Prisma.SortOrder
+  organizationType?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  requestType?: Prisma.SortOrder
+  service?: Prisma.SortOrderInput | Prisma.SortOrder
   subject?: Prisma.SortOrder
   message?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
+  preferredResponseMethod?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  assignedDepartment?: Prisma.SortOrderInput | Prisma.SortOrder
+  assignedTo?: Prisma.SortOrderInput | Prisma.SortOrder
+  responseMessage?: Prisma.SortOrderInput | Prisma.SortOrder
+  respondedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ContactMessageCountOrderByAggregateInput
@@ -289,20 +414,42 @@ export type ContactMessageScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ContactMessageScalarWhereWithAggregatesInput | Prisma.ContactMessageScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"ContactMessage"> | number
   name?: Prisma.StringWithAggregatesFilter<"ContactMessage"> | string
+  organizationName?: Prisma.StringNullableWithAggregatesFilter<"ContactMessage"> | string | null
+  organizationType?: Prisma.StringNullableWithAggregatesFilter<"ContactMessage"> | string | null
   email?: Prisma.StringWithAggregatesFilter<"ContactMessage"> | string
+  phone?: Prisma.StringNullableWithAggregatesFilter<"ContactMessage"> | string | null
+  requestType?: Prisma.StringWithAggregatesFilter<"ContactMessage"> | string
+  service?: Prisma.StringNullableWithAggregatesFilter<"ContactMessage"> | string | null
   subject?: Prisma.StringWithAggregatesFilter<"ContactMessage"> | string
   message?: Prisma.StringWithAggregatesFilter<"ContactMessage"> | string
+  priority?: Prisma.StringWithAggregatesFilter<"ContactMessage"> | string
+  preferredResponseMethod?: Prisma.StringNullableWithAggregatesFilter<"ContactMessage"> | string | null
   status?: Prisma.StringWithAggregatesFilter<"ContactMessage"> | string
+  assignedDepartment?: Prisma.StringNullableWithAggregatesFilter<"ContactMessage"> | string | null
+  assignedTo?: Prisma.IntNullableWithAggregatesFilter<"ContactMessage"> | number | null
+  responseMessage?: Prisma.StringNullableWithAggregatesFilter<"ContactMessage"> | string | null
+  respondedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ContactMessage"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ContactMessage"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ContactMessage"> | Date | string
 }
 
 export type ContactMessageCreateInput = {
   name: string
+  organizationName?: string | null
+  organizationType?: string | null
   email: string
+  phone?: string | null
+  requestType?: string
+  service?: string | null
   subject: string
   message: string
+  priority?: string
+  preferredResponseMethod?: string | null
   status?: string
+  assignedDepartment?: string | null
+  assignedTo?: number | null
+  responseMessage?: string | null
+  respondedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -310,20 +457,42 @@ export type ContactMessageCreateInput = {
 export type ContactMessageUncheckedCreateInput = {
   id?: number
   name: string
+  organizationName?: string | null
+  organizationType?: string | null
   email: string
+  phone?: string | null
+  requestType?: string
+  service?: string | null
   subject: string
   message: string
+  priority?: string
+  preferredResponseMethod?: string | null
   status?: string
+  assignedDepartment?: string | null
+  assignedTo?: number | null
+  responseMessage?: string | null
+  respondedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ContactMessageUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestType?: Prisma.StringFieldUpdateOperationsInput | string
+  service?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.StringFieldUpdateOperationsInput | string
+  preferredResponseMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedDepartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  responseMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -331,10 +500,21 @@ export type ContactMessageUpdateInput = {
 export type ContactMessageUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestType?: Prisma.StringFieldUpdateOperationsInput | string
+  service?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.StringFieldUpdateOperationsInput | string
+  preferredResponseMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedDepartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  responseMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -342,20 +522,42 @@ export type ContactMessageUncheckedUpdateInput = {
 export type ContactMessageCreateManyInput = {
   id?: number
   name: string
+  organizationName?: string | null
+  organizationType?: string | null
   email: string
+  phone?: string | null
+  requestType?: string
+  service?: string | null
   subject: string
   message: string
+  priority?: string
+  preferredResponseMethod?: string | null
   status?: string
+  assignedDepartment?: string | null
+  assignedTo?: number | null
+  responseMessage?: string | null
+  respondedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type ContactMessageUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestType?: Prisma.StringFieldUpdateOperationsInput | string
+  service?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.StringFieldUpdateOperationsInput | string
+  preferredResponseMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedDepartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  responseMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -363,10 +565,21 @@ export type ContactMessageUpdateManyMutationInput = {
 export type ContactMessageUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestType?: Prisma.StringFieldUpdateOperationsInput | string
+  service?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.StringFieldUpdateOperationsInput | string
+  preferredResponseMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedDepartment?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedTo?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  responseMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  respondedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -374,25 +587,48 @@ export type ContactMessageUncheckedUpdateManyInput = {
 export type ContactMessageCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  organizationName?: Prisma.SortOrder
+  organizationType?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  requestType?: Prisma.SortOrder
+  service?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   message?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
+  preferredResponseMethod?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  assignedDepartment?: Prisma.SortOrder
+  assignedTo?: Prisma.SortOrder
+  responseMessage?: Prisma.SortOrder
+  respondedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type ContactMessageAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  assignedTo?: Prisma.SortOrder
 }
 
 export type ContactMessageMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  organizationName?: Prisma.SortOrder
+  organizationType?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  requestType?: Prisma.SortOrder
+  service?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   message?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
+  preferredResponseMethod?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  assignedDepartment?: Prisma.SortOrder
+  assignedTo?: Prisma.SortOrder
+  responseMessage?: Prisma.SortOrder
+  respondedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -400,16 +636,36 @@ export type ContactMessageMaxOrderByAggregateInput = {
 export type ContactMessageMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  organizationName?: Prisma.SortOrder
+  organizationType?: Prisma.SortOrder
   email?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  requestType?: Prisma.SortOrder
+  service?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   message?: Prisma.SortOrder
+  priority?: Prisma.SortOrder
+  preferredResponseMethod?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  assignedDepartment?: Prisma.SortOrder
+  assignedTo?: Prisma.SortOrder
+  responseMessage?: Prisma.SortOrder
+  respondedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type ContactMessageSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  assignedTo?: Prisma.SortOrder
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 
@@ -417,10 +673,21 @@ export type ContactMessageSumOrderByAggregateInput = {
 export type ContactMessageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  organizationName?: boolean
+  organizationType?: boolean
   email?: boolean
+  phone?: boolean
+  requestType?: boolean
+  service?: boolean
   subject?: boolean
   message?: boolean
+  priority?: boolean
+  preferredResponseMethod?: boolean
   status?: boolean
+  assignedDepartment?: boolean
+  assignedTo?: boolean
+  responseMessage?: boolean
+  respondedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["contactMessage"]>
@@ -428,10 +695,21 @@ export type ContactMessageSelect<ExtArgs extends runtime.Types.Extensions.Intern
 export type ContactMessageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  organizationName?: boolean
+  organizationType?: boolean
   email?: boolean
+  phone?: boolean
+  requestType?: boolean
+  service?: boolean
   subject?: boolean
   message?: boolean
+  priority?: boolean
+  preferredResponseMethod?: boolean
   status?: boolean
+  assignedDepartment?: boolean
+  assignedTo?: boolean
+  responseMessage?: boolean
+  respondedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["contactMessage"]>
@@ -439,10 +717,21 @@ export type ContactMessageSelectCreateManyAndReturn<ExtArgs extends runtime.Type
 export type ContactMessageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  organizationName?: boolean
+  organizationType?: boolean
   email?: boolean
+  phone?: boolean
+  requestType?: boolean
+  service?: boolean
   subject?: boolean
   message?: boolean
+  priority?: boolean
+  preferredResponseMethod?: boolean
   status?: boolean
+  assignedDepartment?: boolean
+  assignedTo?: boolean
+  responseMessage?: boolean
+  respondedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["contactMessage"]>
@@ -450,15 +739,26 @@ export type ContactMessageSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
 export type ContactMessageSelectScalar = {
   id?: boolean
   name?: boolean
+  organizationName?: boolean
+  organizationType?: boolean
   email?: boolean
+  phone?: boolean
+  requestType?: boolean
+  service?: boolean
   subject?: boolean
   message?: boolean
+  priority?: boolean
+  preferredResponseMethod?: boolean
   status?: boolean
+  assignedDepartment?: boolean
+  assignedTo?: boolean
+  responseMessage?: boolean
+  respondedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ContactMessageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "subject" | "message" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["contactMessage"]>
+export type ContactMessageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "organizationName" | "organizationType" | "email" | "phone" | "requestType" | "service" | "subject" | "message" | "priority" | "preferredResponseMethod" | "status" | "assignedDepartment" | "assignedTo" | "responseMessage" | "respondedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["contactMessage"]>
 
 export type $ContactMessagePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ContactMessage"
@@ -466,10 +766,21 @@ export type $ContactMessagePayload<ExtArgs extends runtime.Types.Extensions.Inte
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
+    organizationName: string | null
+    organizationType: string | null
     email: string
+    phone: string | null
+    requestType: string
+    service: string | null
     subject: string
     message: string
+    priority: string
+    preferredResponseMethod: string | null
     status: string
+    assignedDepartment: string | null
+    assignedTo: number | null
+    responseMessage: string | null
+    respondedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["contactMessage"]>
@@ -897,10 +1208,21 @@ export interface Prisma__ContactMessageClient<T, Null = never, ExtArgs extends r
 export interface ContactMessageFieldRefs {
   readonly id: Prisma.FieldRef<"ContactMessage", 'Int'>
   readonly name: Prisma.FieldRef<"ContactMessage", 'String'>
+  readonly organizationName: Prisma.FieldRef<"ContactMessage", 'String'>
+  readonly organizationType: Prisma.FieldRef<"ContactMessage", 'String'>
   readonly email: Prisma.FieldRef<"ContactMessage", 'String'>
+  readonly phone: Prisma.FieldRef<"ContactMessage", 'String'>
+  readonly requestType: Prisma.FieldRef<"ContactMessage", 'String'>
+  readonly service: Prisma.FieldRef<"ContactMessage", 'String'>
   readonly subject: Prisma.FieldRef<"ContactMessage", 'String'>
   readonly message: Prisma.FieldRef<"ContactMessage", 'String'>
+  readonly priority: Prisma.FieldRef<"ContactMessage", 'String'>
+  readonly preferredResponseMethod: Prisma.FieldRef<"ContactMessage", 'String'>
   readonly status: Prisma.FieldRef<"ContactMessage", 'String'>
+  readonly assignedDepartment: Prisma.FieldRef<"ContactMessage", 'String'>
+  readonly assignedTo: Prisma.FieldRef<"ContactMessage", 'Int'>
+  readonly responseMessage: Prisma.FieldRef<"ContactMessage", 'String'>
+  readonly respondedAt: Prisma.FieldRef<"ContactMessage", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"ContactMessage", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ContactMessage", 'DateTime'>
 }

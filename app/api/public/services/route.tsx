@@ -13,6 +13,8 @@ export async function GET() {
       select: {
         id: true,
         title: true,
+        titleAmharic: true,
+        titleOromo: true,
         description: true,
         category: true,
         status: true,

@@ -1,40 +1,62 @@
 
+"use client";
+
 import Link from "next/link";
+import { useSiteLanguage } from "./LanguageProvider";
 
 const notices = [
   {
     title: "Public Notices",
+    titleAm: "የህዝብ ማስታወቂያዎች",
+    titleOr: "Beeksisota Ummataa",
     description:
       "Important information and official notices from Addis Ababa City Administration.",
+    descriptionAm: "ከአዲስ አበባ ከተማ አስተዳደር የሚሰጡ አስፈላጊ መረጃዎችን እና ይፋዊ ማስታወቂያዎችን ያግኙ።",
+    descriptionOr: "Odeeffannoo barbaachisaa fi beeksisota idilee Bulchiinsa Magaalaa Finfinneerraa argadhaa.",
     href: "/notice",
     icon: "📢",
   },
   {
     title: "Tenders",
+    titleAm: "ጨረታዎች",
+    titleOr: "Dorgommii Bittaa",
     description:
       "View current procurement opportunities and tender announcements.",
+    descriptionAm: "ወቅታዊ የግዥ ዕድሎችን እና የጨረታ ማስታወቂያዎችን ይመልከቱ።",
+    descriptionOr: "Carraawwan bittaa fi beeksisota dorgommii yeroo ammaa jiru ilaalaa.",
     href: "/notice/tenders",
     icon: "📋",
   },
   {
     title: "Vacancies",
+    titleAm: "የሥራ ዕድሎች",
+    titleOr: "Carraawwan Hojii",
     description:
       "Explore available employment opportunities and recruitment notices.",
+    descriptionAm: "ያሉ የሥራ ዕድሎችን እና የቅጥር ማስታወቂያዎችን ይመልከቱ።",
+    descriptionOr: "Carraawwan hojii fi beeksisota qacarrii jiran ilaalaa.",
     href: "/notice/vacancies",
     icon: "👥",
   },
   {
     title: "Official Announcements",
+    titleAm: "ይፋዊ ማስታወቂያዎች",
+    titleOr: "Beeksisota Idilee",
     description:
       "Read official announcements and important updates from the city.",
+    descriptionAm: "የከተማውን ይፋዊ ማስታወቂያዎች እና አስፈላጊ ዝማኔዎችን ያንብቡ።",
+    descriptionOr: "Beeksisota idilee fi odeeffannoo haaraa barbaachisaa magaalaa dubbisaa.",
     href: "/notice/announcements",
     icon: "📰",
   },
 ];
 
 export default function ImportantNoticesSection() {
+  const { language } = useSiteLanguage();
+  const amharic = language === "am";
+  const oromo = language === "om";
   return (
-    <section className="bg-[#123B5D] py-20">
+    <section id="notices" className="scroll-mt-6 bg-[#123B5D] py-20">
 
       <div className="mx-auto max-w-7xl px-6">
 
@@ -48,19 +70,21 @@ export default function ImportantNoticesSection() {
               <div className="h-px w-10 bg-[#D4A72C]" />
 
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#D4A72C]">
-                Stay Informed
+                {oromo ? "Odeeffannoo Argadhaa" : amharic ? "መረጃ ያግኙ" : "Stay Informed"}
               </p>
 
             </div>
 
             <h2 className="text-3xl font-extrabold tracking-tight text-white md:text-4xl">
-              Important Notices
+              {oromo ? "Beeksisota Barbaachisoo" : amharic ? "አስፈላጊ ማስታወቂያዎች" : "Important Notices"}
             </h2>
 
             <p className="mt-4 text-base leading-relaxed text-white/70">
-              Find important public information, procurement opportunities,
-              vacancies, and official announcements from Addis Ababa City
-              Administration.
+              {oromo
+                ? "Odeeffannoo uummataa, carraawwan bittaa, iddoowwan hojii duwwaa fi beeksisota idilee Bulchiinsa Magaalaa Finfinneerraa argadhaa."
+                : amharic
+                ? "ከአዲስ አበባ ከተማ አስተዳደር አስፈላጊ የህዝብ መረጃዎችን፣ የግዥ ዕድሎችን፣ የሥራ ክፍት ቦታዎችን እና ይፋዊ ማስታወቂያዎችን ያግኙ።"
+                : "Find important public information, procurement opportunities, vacancies, and official announcements from Addis Ababa City Administration."}
             </p>
 
           </div>
@@ -69,7 +93,7 @@ export default function ImportantNoticesSection() {
             href="/notice"
             className="inline-flex w-fit items-center gap-2 rounded-md border border-white/40 px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:border-[#D4A72C] hover:bg-[#D4A72C] hover:text-white"
           >
-            View All Notices
+            {oromo ? "Beeksisota Hunda Ilaalaa" : amharic ? "ሁሉንም ማስታወቂያዎች ይመልከቱ" : "View All Notices"}
             <span>→</span>
           </Link>
 
@@ -92,17 +116,17 @@ export default function ImportantNoticesSection() {
 
               {/* Title */}
               <h3 className="text-lg font-bold text-white transition-colors duration-300 group-hover:text-[#123B5D]">
-                {notice.title}
+                {oromo ? notice.titleOr : amharic ? notice.titleAm : notice.title}
               </h3>
 
               {/* Description */}
               <p className="mt-3 text-sm leading-relaxed text-white/65 transition-colors duration-300 group-hover:text-gray-600">
-                {notice.description}
+                {oromo ? notice.descriptionOr : amharic ? notice.descriptionAm : notice.description}
               </p>
 
               {/* Arrow */}
               <div className="mt-5 text-sm font-bold text-[#D4A72C] transition-transform duration-300 group-hover:translate-x-1">
-                View Information →
+                {oromo ? "Odeeffannoo Ilaalaa" : amharic ? "መረጃ ይመልከቱ" : "View Information"} →
               </div>
 
             </Link>

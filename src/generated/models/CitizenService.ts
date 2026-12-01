@@ -37,6 +37,8 @@ export type CitizenServiceSumAggregateOutputType = {
 export type CitizenServiceMinAggregateOutputType = {
   id: number | null
   title: string | null
+  titleAmharic: string | null
+  titleOromo: string | null
   description: string | null
   category: string | null
   status: string | null
@@ -47,6 +49,8 @@ export type CitizenServiceMinAggregateOutputType = {
 export type CitizenServiceMaxAggregateOutputType = {
   id: number | null
   title: string | null
+  titleAmharic: string | null
+  titleOromo: string | null
   description: string | null
   category: string | null
   status: string | null
@@ -57,6 +61,8 @@ export type CitizenServiceMaxAggregateOutputType = {
 export type CitizenServiceCountAggregateOutputType = {
   id: number
   title: number
+  titleAmharic: number
+  titleOromo: number
   description: number
   category: number
   status: number
@@ -77,6 +83,8 @@ export type CitizenServiceSumAggregateInputType = {
 export type CitizenServiceMinAggregateInputType = {
   id?: true
   title?: true
+  titleAmharic?: true
+  titleOromo?: true
   description?: true
   category?: true
   status?: true
@@ -87,6 +95,8 @@ export type CitizenServiceMinAggregateInputType = {
 export type CitizenServiceMaxAggregateInputType = {
   id?: true
   title?: true
+  titleAmharic?: true
+  titleOromo?: true
   description?: true
   category?: true
   status?: true
@@ -97,6 +107,8 @@ export type CitizenServiceMaxAggregateInputType = {
 export type CitizenServiceCountAggregateInputType = {
   id?: true
   title?: true
+  titleAmharic?: true
+  titleOromo?: true
   description?: true
   category?: true
   status?: true
@@ -194,6 +206,8 @@ export type CitizenServiceGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 export type CitizenServiceGroupByOutputType = {
   id: number
   title: string
+  titleAmharic: string | null
+  titleOromo: string | null
   description: string
   category: string
   status: string
@@ -227,6 +241,8 @@ export type CitizenServiceWhereInput = {
   NOT?: Prisma.CitizenServiceWhereInput | Prisma.CitizenServiceWhereInput[]
   id?: Prisma.IntFilter<"CitizenService"> | number
   title?: Prisma.StringFilter<"CitizenService"> | string
+  titleAmharic?: Prisma.StringNullableFilter<"CitizenService"> | string | null
+  titleOromo?: Prisma.StringNullableFilter<"CitizenService"> | string | null
   description?: Prisma.StringFilter<"CitizenService"> | string
   category?: Prisma.StringFilter<"CitizenService"> | string
   status?: Prisma.StringFilter<"CitizenService"> | string
@@ -237,6 +253,8 @@ export type CitizenServiceWhereInput = {
 export type CitizenServiceOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  titleAmharic?: Prisma.SortOrderInput | Prisma.SortOrder
+  titleOromo?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -250,6 +268,8 @@ export type CitizenServiceWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.CitizenServiceWhereInput[]
   NOT?: Prisma.CitizenServiceWhereInput | Prisma.CitizenServiceWhereInput[]
   title?: Prisma.StringFilter<"CitizenService"> | string
+  titleAmharic?: Prisma.StringNullableFilter<"CitizenService"> | string | null
+  titleOromo?: Prisma.StringNullableFilter<"CitizenService"> | string | null
   description?: Prisma.StringFilter<"CitizenService"> | string
   category?: Prisma.StringFilter<"CitizenService"> | string
   status?: Prisma.StringFilter<"CitizenService"> | string
@@ -260,6 +280,8 @@ export type CitizenServiceWhereUniqueInput = Prisma.AtLeast<{
 export type CitizenServiceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  titleAmharic?: Prisma.SortOrderInput | Prisma.SortOrder
+  titleOromo?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -278,6 +300,8 @@ export type CitizenServiceScalarWhereWithAggregatesInput = {
   NOT?: Prisma.CitizenServiceScalarWhereWithAggregatesInput | Prisma.CitizenServiceScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"CitizenService"> | number
   title?: Prisma.StringWithAggregatesFilter<"CitizenService"> | string
+  titleAmharic?: Prisma.StringNullableWithAggregatesFilter<"CitizenService"> | string | null
+  titleOromo?: Prisma.StringNullableWithAggregatesFilter<"CitizenService"> | string | null
   description?: Prisma.StringWithAggregatesFilter<"CitizenService"> | string
   category?: Prisma.StringWithAggregatesFilter<"CitizenService"> | string
   status?: Prisma.StringWithAggregatesFilter<"CitizenService"> | string
@@ -287,6 +311,8 @@ export type CitizenServiceScalarWhereWithAggregatesInput = {
 
 export type CitizenServiceCreateInput = {
   title: string
+  titleAmharic?: string | null
+  titleOromo?: string | null
   description: string
   category: string
   status?: string
@@ -297,6 +323,8 @@ export type CitizenServiceCreateInput = {
 export type CitizenServiceUncheckedCreateInput = {
   id?: number
   title: string
+  titleAmharic?: string | null
+  titleOromo?: string | null
   description: string
   category: string
   status?: string
@@ -306,6 +334,8 @@ export type CitizenServiceUncheckedCreateInput = {
 
 export type CitizenServiceUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  titleAmharic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleOromo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -316,6 +346,8 @@ export type CitizenServiceUpdateInput = {
 export type CitizenServiceUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  titleAmharic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleOromo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -326,6 +358,8 @@ export type CitizenServiceUncheckedUpdateInput = {
 export type CitizenServiceCreateManyInput = {
   id?: number
   title: string
+  titleAmharic?: string | null
+  titleOromo?: string | null
   description: string
   category: string
   status?: string
@@ -335,6 +369,8 @@ export type CitizenServiceCreateManyInput = {
 
 export type CitizenServiceUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  titleAmharic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleOromo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -345,6 +381,8 @@ export type CitizenServiceUpdateManyMutationInput = {
 export type CitizenServiceUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  titleAmharic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleOromo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   category?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -355,6 +393,8 @@ export type CitizenServiceUncheckedUpdateManyInput = {
 export type CitizenServiceCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  titleAmharic?: Prisma.SortOrder
+  titleOromo?: Prisma.SortOrder
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -369,6 +409,8 @@ export type CitizenServiceAvgOrderByAggregateInput = {
 export type CitizenServiceMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  titleAmharic?: Prisma.SortOrder
+  titleOromo?: Prisma.SortOrder
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -379,6 +421,8 @@ export type CitizenServiceMaxOrderByAggregateInput = {
 export type CitizenServiceMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  titleAmharic?: Prisma.SortOrder
+  titleOromo?: Prisma.SortOrder
   description?: Prisma.SortOrder
   category?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -395,6 +439,8 @@ export type CitizenServiceSumOrderByAggregateInput = {
 export type CitizenServiceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
+  titleAmharic?: boolean
+  titleOromo?: boolean
   description?: boolean
   category?: boolean
   status?: boolean
@@ -405,6 +451,8 @@ export type CitizenServiceSelect<ExtArgs extends runtime.Types.Extensions.Intern
 export type CitizenServiceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
+  titleAmharic?: boolean
+  titleOromo?: boolean
   description?: boolean
   category?: boolean
   status?: boolean
@@ -415,6 +463,8 @@ export type CitizenServiceSelectCreateManyAndReturn<ExtArgs extends runtime.Type
 export type CitizenServiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
+  titleAmharic?: boolean
+  titleOromo?: boolean
   description?: boolean
   category?: boolean
   status?: boolean
@@ -425,6 +475,8 @@ export type CitizenServiceSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
 export type CitizenServiceSelectScalar = {
   id?: boolean
   title?: boolean
+  titleAmharic?: boolean
+  titleOromo?: boolean
   description?: boolean
   category?: boolean
   status?: boolean
@@ -432,7 +484,7 @@ export type CitizenServiceSelectScalar = {
   updatedAt?: boolean
 }
 
-export type CitizenServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "category" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["citizenService"]>
+export type CitizenServiceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "titleAmharic" | "titleOromo" | "description" | "category" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["citizenService"]>
 
 export type $CitizenServicePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "CitizenService"
@@ -440,6 +492,8 @@ export type $CitizenServicePayload<ExtArgs extends runtime.Types.Extensions.Inte
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     title: string
+    titleAmharic: string | null
+    titleOromo: string | null
     description: string
     category: string
     status: string
@@ -870,6 +924,8 @@ export interface Prisma__CitizenServiceClient<T, Null = never, ExtArgs extends r
 export interface CitizenServiceFieldRefs {
   readonly id: Prisma.FieldRef<"CitizenService", 'Int'>
   readonly title: Prisma.FieldRef<"CitizenService", 'String'>
+  readonly titleAmharic: Prisma.FieldRef<"CitizenService", 'String'>
+  readonly titleOromo: Prisma.FieldRef<"CitizenService", 'String'>
   readonly description: Prisma.FieldRef<"CitizenService", 'String'>
   readonly category: Prisma.FieldRef<"CitizenService", 'String'>
   readonly status: Prisma.FieldRef<"CitizenService", 'String'>

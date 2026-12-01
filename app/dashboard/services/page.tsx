@@ -2,10 +2,13 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import DashboardPageHeader from "@/components/DashboardPageHeader";
 
 interface CitizenService {
   id: number;
   title: string;
+  titleAmharic: string | null;
+  titleOromo: string | null;
   description: string;
   category: string;
   status: string;
@@ -22,6 +25,8 @@ export default function CitizenServicesPage() {
   const [editingId, setEditingId] = useState<number | null>(null);
 
   const [title, setTitle] = useState("");
+  const [titleAmharic, setTitleAmharic] = useState("");
+  const [titleOromo, setTitleOromo] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
   const [status, setStatus] = useState("ACTIVE");
@@ -67,6 +72,8 @@ export default function CitizenServicesPage() {
    */
   const resetForm = () => {
     setTitle("");
+    setTitleAmharic("");
+    setTitleOromo("");
     setDescription("");
     setCategory("");
     setStatus("ACTIVE");
@@ -89,6 +96,8 @@ export default function CitizenServicesPage() {
   const handleEdit = (service: CitizenService) => {
     setEditingId(service.id);
     setTitle(service.title);
+    setTitleAmharic(service.titleAmharic || "");
+    setTitleOromo(service.titleOromo || "");
     setDescription(service.description);
     setCategory(service.category);
     setStatus(service.status);
@@ -120,12 +129,16 @@ export default function CitizenServicesPage() {
         ? {
             id: editingId,
             title: title.trim(),
+            titleAmharic: titleAmharic.trim() || null,
+            titleOromo: titleOromo.trim() || null,
             description: description.trim(),
             category: category.trim(),
             status,
           }
         : {
             title: title.trim(),
+            titleAmharic: titleAmharic.trim() || null,
+            titleOromo: titleOromo.trim() || null,
             description: description.trim(),
             category: category.trim(),
             status,
@@ -256,27 +269,14 @@ export default function CitizenServicesPage() {
   ).length;
 
   return (
-    <div className="min-h-screen bg-[#F4F7F9]">
-      {/* Page Header */}
-      <div className="border-b border-gray-200 bg-white px-4 py-5 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div>
-            <div className="mb-2 h-1 w-12 bg-[#D4A72C]" />
-
-            <h1 className="text-2xl font-extrabold text-[#123B5D]">
-              Citizen Services
-            </h1>
-
-            <p className="mt-1 max-w-2xl text-sm text-gray-500">
-              Manage services provided to citizens through the city
-              administration portal.
-            </p>
-          </div>
-
-          <button
+    <main className="w-full min-w-0 space-y-5">
+      <DashboardPageHeader
+        title="Citizen Services"
+        description="Manage services provided to citizens through the city administration portal."
+        actions={<button
             type="button"
             onClick={handleAdd}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#123B5D] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0d2f4b] hover:shadow-md"
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-white/20"
           >
             <svg
               className="h-5 w-5"
@@ -293,12 +293,11 @@ export default function CitizenServicesPage() {
             </svg>
 
             Add Citizen Service
-          </button>
-        </div>
-      </div>
+          </button>}
+      />
 
       {/* Main Content */}
-      <div className="p-4 sm:p-5 lg:p-6">
+      <div className="w-full min-w-0">
         {/* Messages */}
         {error && (
           <div className="mb-5 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
@@ -495,6 +494,34 @@ export default function CitizenServicesPage() {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="Enter service title"
+                    className="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-2.5 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[#123B5D] focus:bg-white focus:ring-2 focus:ring-[#123B5D]/10"
+                  />
+                </div>
+
+                <div className="md:col-span-2">
+                  <label htmlFor="title-amharic" className="mb-2 block text-sm font-semibold text-gray-700">
+                    Service Title in Amharic (optional)
+                  </label>
+                  <input
+                    id="title-amharic"
+                    type="text"
+                    value={titleAmharic}
+                    onChange={(e) => setTitleAmharic(e.target.value)}
+                    placeholder="የአገልግሎቱን ርዕስ በአማርኛ ያስገቡ"
+                    className="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-2.5 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[#123B5D] focus:bg-white focus:ring-2 focus:ring-[#123B5D]/10"
+                  />
+                </div>
+
+                <div className="md:col-span-2">
+                  <label htmlFor="title-oromo" className="mb-2 block text-sm font-semibold text-gray-700">
+                    Service Title in Afaan Oromo (optional)
+                  </label>
+                  <input
+                    id="title-oromo"
+                    type="text"
+                    value={titleOromo}
+                    onChange={(e) => setTitleOromo(e.target.value)}
+                    placeholder="Mata-duree tajaajilaa Afaan Oromootiin galchi"
                     className="w-full rounded-lg border border-gray-300 bg-gray-50 px-4 py-2.5 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-[#123B5D] focus:bg-white focus:ring-2 focus:ring-[#123B5D]/10"
                   />
                 </div>
@@ -872,7 +899,7 @@ export default function CitizenServicesPage() {
           )}
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 

@@ -1,8 +1,8 @@
-
 "use client";
 
 import { useState } from "react";
 import Link from "next/link";
+import DashboardPageHeader from "@/components/DashboardPageHeader";
 
 export default function SystemSettingsPage() {
   const [websiteTitle, setWebsiteTitle] = useState(
@@ -21,9 +21,11 @@ export default function SystemSettingsPage() {
     "Addis Ababa, Ethiopia"
   );
 
-  const [websiteStatus, setWebsiteStatus] = useState("Active");
+  const [websiteStatus, setWebsiteStatus] =
+    useState("Active");
 
-  const [maintenanceMode, setMaintenanceMode] = useState(false);
+  const [maintenanceMode, setMaintenanceMode] =
+    useState(false);
 
   const [emailNotifications, setEmailNotifications] =
     useState(true);
@@ -56,14 +58,24 @@ export default function SystemSettingsPage() {
       return;
     }
 
-    setMessage("System settings saved successfully.");
+    setMessage(
+      "System settings saved successfully."
+    );
   };
 
   const handleReset = () => {
-    setWebsiteTitle("Addis Ababa City Administration");
-    setContactEmail("info@addisababa.gov.et");
-    setContactPhone("+251 11 111 1111");
-    setAddress("Addis Ababa, Ethiopia");
+    setWebsiteTitle(
+      "Addis Ababa City Administration"
+    );
+    setContactEmail(
+      "info@addisababa.gov.et"
+    );
+    setContactPhone(
+      "+251 11 111 1111"
+    );
+    setAddress(
+      "Addis Ababa, Ethiopia"
+    );
     setWebsiteStatus("Active");
     setMaintenanceMode(false);
     setEmailNotifications(true);
@@ -72,66 +84,70 @@ export default function SystemSettingsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gray-100">
+    <main className="w-full min-w-0 overflow-x-hidden">
 
-      {/* Header */}
+      <DashboardPageHeader
+        title="System Settings"
+        description="Manage administration portal configuration."
+      />
 
-      <header className="bg-blue-950 text-white shadow-lg">
-        <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+      <div className="w-full min-w-0 py-5">
 
-          <div>
-            <h1 className="text-2xl font-bold">
-              Addis Ababa City Administration
-            </h1>
+        {/* INTRODUCTION */}
 
-            <p className="text-blue-200 text-sm mt-1">
-              System Settings
-            </p>
-          </div>
+        <div className="mb-5">
 
-          <Link
-            href="/dashboard"
-            className="bg-white text-blue-950 px-5 py-2 rounded-lg font-semibold hover:bg-gray-100 transition"
-          >
-            Back to Dashboard
-          </Link>
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#D4A72C]">
+            Administration Configuration
+          </p>
 
-        </div>
-      </header>
-
-      {/* Main Content */}
-
-      <section className="max-w-5xl mx-auto px-6 py-10">
-
-        <div className="mb-8">
-          <h2 className="text-3xl font-bold text-gray-800">
-            System Settings
+          <h2 className="mt-1 text-xl font-bold text-[#123B5D]">
+            Portal Settings
           </h2>
 
-          <p className="text-gray-500 mt-2">
-            Configure the Addis Ababa City Administration portal.
+          <p className="mt-1 text-xs text-gray-500 sm:text-sm">
+            Configure general information, website behavior,
+            and administration notifications.
           </p>
+
         </div>
 
-        {/* Settings Form */}
+        {/* SETTINGS FORM */}
 
         <form
           onSubmit={handleSave}
-          className="bg-white rounded-xl shadow p-6 md:p-8"
+          className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm"
         >
 
-          {/* General Information */}
+          {/* GENERAL INFORMATION */}
 
-          <div>
+          <section className="p-5 sm:p-6 lg:p-7">
 
-            <h3 className="text-xl font-bold text-blue-950 mb-6">
-              General Information
-            </h3>
+            <div className="mb-6 flex items-center gap-3">
 
-            <div className="space-y-5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#123B5D] text-lg text-white">
+                ⚙
+              </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <h3 className="text-lg font-bold text-[#071F33]">
+                  General Information
+                </h3>
+
+                <p className="text-xs text-gray-500">
+                  Manage the main administration contact information.
+                </p>
+              </div>
+
+            </div>
+
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+
+              {/* WEBSITE TITLE */}
+
+              <div className="lg:col-span-2">
+
+                <label className="mb-2 block text-sm font-semibold text-gray-700">
                   Website Title
                 </label>
 
@@ -141,12 +157,16 @@ export default function SystemSettingsPage() {
                   onChange={(e) =>
                     setWebsiteTitle(e.target.value)
                   }
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#123B5D] focus:ring-2 focus:ring-[#123B5D]/10"
                 />
+
               </div>
 
+              {/* EMAIL */}
+
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+
+                <label className="mb-2 block text-sm font-semibold text-gray-700">
                   Contact Email
                 </label>
 
@@ -156,12 +176,16 @@ export default function SystemSettingsPage() {
                   onChange={(e) =>
                     setContactEmail(e.target.value)
                   }
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-[#123B5D] focus:ring-2 focus:ring-[#123B5D]/10"
                 />
+
               </div>
 
+              {/* PHONE */}
+
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+
+                <label className="mb-2 block text-sm font-semibold text-gray-700">
                   Contact Phone
                 </label>
 
@@ -171,12 +195,16 @@ export default function SystemSettingsPage() {
                   onChange={(e) =>
                     setContactPhone(e.target.value)
                   }
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-[#123B5D] focus:ring-2 focus:ring-[#123B5D]/10"
                 />
+
               </div>
 
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+              {/* ADDRESS */}
+
+              <div className="lg:col-span-2">
+
+                <label className="mb-2 block text-sm font-semibold text-gray-700">
                   Office Address
                 </label>
 
@@ -186,26 +214,44 @@ export default function SystemSettingsPage() {
                   onChange={(e) =>
                     setAddress(e.target.value)
                   }
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-[#123B5D] focus:ring-2 focus:ring-[#123B5D]/10"
                 />
+
               </div>
 
             </div>
 
-          </div>
+          </section>
 
-          {/* Website Configuration */}
+          {/* WEBSITE CONFIGURATION */}
 
-          <div className="border-t border-gray-200 mt-8 pt-8">
+          <section className="border-t border-gray-200 p-5 sm:p-6 lg:p-7">
 
-            <h3 className="text-xl font-bold text-blue-950 mb-6">
-              Website Configuration
-            </h3>
+            <div className="mb-6 flex items-center gap-3">
+
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#123B5D] text-lg text-white">
+                🌐
+              </div>
+
+              <div>
+                <h3 className="text-lg font-bold text-[#071F33]">
+                  Website Configuration
+                </h3>
+
+                <p className="text-xs text-gray-500">
+                  Control the availability and operational status of the website.
+                </p>
+              </div>
+
+            </div>
 
             <div className="space-y-5">
 
+              {/* WEBSITE STATUS */}
+
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+
+                <label className="mb-2 block text-sm font-semibold text-gray-700">
                   Website Status
                 </label>
 
@@ -214,7 +260,7 @@ export default function SystemSettingsPage() {
                   onChange={(e) =>
                     setWebsiteStatus(e.target.value)
                   }
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 bg-white focus:outline-none focus:ring-2 focus:ring-blue-700"
+                  className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-[#123B5D] focus:ring-2 focus:ring-[#123B5D]/10"
                 >
                   <option value="Active">
                     Active
@@ -224,145 +270,91 @@ export default function SystemSettingsPage() {
                     Inactive
                   </option>
                 </select>
-              </div>
-
-              <div className="flex items-center justify-between border border-gray-200 rounded-lg p-4">
-
-                <div>
-                  <h4 className="font-semibold text-gray-800">
-                    Maintenance Mode
-                  </h4>
-
-                  <p className="text-sm text-gray-500 mt-1">
-                    Temporarily disable public website access.
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    setMaintenanceMode(!maintenanceMode)
-                  }
-                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition ${
-                    maintenanceMode
-                      ? "bg-blue-950"
-                      : "bg-gray-300"
-                  }`}
-                >
-                  <span
-                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition ${
-                      maintenanceMode
-                        ? "translate-x-6"
-                        : "translate-x-1"
-                    }`}
-                  />
-                </button>
 
               </div>
+
+              {/* MAINTENANCE */}
+
+              <ToggleSetting
+                title="Maintenance Mode"
+                description="Temporarily disable public website access."
+                enabled={maintenanceMode}
+                onToggle={() =>
+                  setMaintenanceMode(
+                    !maintenanceMode
+                  )
+                }
+              />
 
             </div>
 
-          </div>
+          </section>
 
-          {/* Notification Settings */}
+          {/* NOTIFICATION SETTINGS */}
 
-          <div className="border-t border-gray-200 mt-8 pt-8">
+          <section className="border-t border-gray-200 p-5 sm:p-6 lg:p-7">
 
-            <h3 className="text-xl font-bold text-blue-950 mb-6">
-              Notification Settings
-            </h3>
+            <div className="mb-6 flex items-center gap-3">
+
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#123B5D] text-lg text-white">
+                🔔
+              </div>
+
+              <div>
+                <h3 className="text-lg font-bold text-[#071F33]">
+                  Notification Settings
+                </h3>
+
+                <p className="text-xs text-gray-500">
+                  Control administration and citizen service notifications.
+                </p>
+              </div>
+
+            </div>
 
             <div className="space-y-5">
 
-              <div className="flex items-center justify-between border border-gray-200 rounded-lg p-4">
+              <ToggleSetting
+                title="Email Notifications"
+                description="Receive administration notifications by email."
+                enabled={emailNotifications}
+                onToggle={() =>
+                  setEmailNotifications(
+                    !emailNotifications
+                  )
+                }
+              />
 
-                <div>
-                  <h4 className="font-semibold text-gray-800">
-                    Email Notifications
-                  </h4>
-
-                  <p className="text-sm text-gray-500 mt-1">
-                    Receive administration notifications by email.
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    setEmailNotifications(!emailNotifications)
-                  }
-                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition ${
-                    emailNotifications
-                      ? "bg-blue-950"
-                      : "bg-gray-300"
-                  }`}
-                >
-                  <span
-                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition ${
-                      emailNotifications
-                        ? "translate-x-6"
-                        : "translate-x-1"
-                    }`}
-                  />
-                </button>
-
-              </div>
-
-              <div className="flex items-center justify-between border border-gray-200 rounded-lg p-4">
-
-                <div>
-                  <h4 className="font-semibold text-gray-800">
-                    Citizen Service Notifications
-                  </h4>
-
-                  <p className="text-sm text-gray-500 mt-1">
-                    Receive notifications about citizen services.
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    setServiceNotifications(
-                      !serviceNotifications
-                    )
-                  }
-                  className={`relative inline-flex h-6 w-11 items-center rounded-full transition ${
-                    serviceNotifications
-                      ? "bg-blue-950"
-                      : "bg-gray-300"
-                  }`}
-                >
-                  <span
-                    className={`inline-block h-4 w-4 transform rounded-full bg-white transition ${
-                      serviceNotifications
-                        ? "translate-x-6"
-                        : "translate-x-1"
-                    }`}
-                  />
-                </button>
-
-              </div>
+              <ToggleSetting
+                title="Citizen Service Notifications"
+                description="Receive notifications about citizen services."
+                enabled={serviceNotifications}
+                onToggle={() =>
+                  setServiceNotifications(
+                    !serviceNotifications
+                  )
+                }
+              />
 
             </div>
 
-          </div>
+          </section>
 
-          {/* Message */}
+          {/* MESSAGE */}
 
           {message && (
-            <div className="mt-8 bg-blue-50 border border-blue-200 text-blue-800 rounded-lg px-4 py-3">
+            <div className="mx-5 mb-5 rounded-lg border border-[#D4A72C]/40 bg-[#FFF9E8] px-4 py-3 text-sm font-medium text-[#7A5A00] sm:mx-6 lg:mx-7">
               {message}
             </div>
           )}
 
-          {/* Buttons */}
+          {/* ACTIONS */}
 
-          <div className="border-t border-gray-200 mt-8 pt-6 flex flex-col sm:flex-row gap-3">
+          <div className="flex flex-col gap-3 border-t border-gray-200 bg-[#F8FAFC] p-5 sm:flex-row sm:p-6 lg:p-7">
 
             <button
               type="submit"
-              className="bg-blue-950 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-900 transition"
+              className="rounded-lg bg-[#123B5D] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0E304A]"
             >
               Save Settings
             </button>
@@ -370,7 +362,7 @@ export default function SystemSettingsPage() {
             <button
               type="button"
               onClick={handleReset}
-              className="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-300 transition"
+              className="rounded-lg border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-100"
             >
               Reset Settings
             </button>
@@ -379,23 +371,64 @@ export default function SystemSettingsPage() {
 
         </form>
 
-      </section>
-
-      {/* Footer */}
-
-      <footer className="bg-blue-950 text-white mt-10">
-
-        <div className="max-w-7xl mx-auto px-6 py-6 text-center">
-
-          <p className="text-sm text-blue-200">
-            © 2026 Addis Ababa City Administration
-          </p>
-
-        </div>
-
-      </footer>
+      </div>
 
     </main>
   );
 }
 
+/* =========================
+   TOGGLE SETTING
+========================= */
+
+function ToggleSetting({
+  title,
+  description,
+  enabled,
+  onToggle,
+}: {
+  title: string;
+  description: string;
+  enabled: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-4 rounded-xl border border-gray-200 bg-white p-4 transition hover:border-[#D4A72C]/50 hover:shadow-sm sm:p-5">
+
+      <div className="min-w-0">
+
+        <h4 className="font-semibold text-gray-800">
+          {title}
+        </h4>
+
+        <p className="mt-1 text-sm text-gray-500">
+          {description}
+        </p>
+
+      </div>
+
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-label={`Toggle ${title}`}
+        aria-pressed={enabled}
+        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition ${
+          enabled
+            ? "bg-[#123B5D]"
+            : "bg-gray-300"
+        }`}
+      >
+
+        <span
+          className={`inline-block h-4 w-4 transform rounded-full bg-white shadow-sm transition ${
+            enabled
+              ? "translate-x-6"
+              : "translate-x-1"
+          }`}
+        />
+
+      </button>
+
+    </div>
+  );
+}

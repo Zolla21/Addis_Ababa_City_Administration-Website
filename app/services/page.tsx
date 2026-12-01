@@ -6,47 +6,41 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { getLocalizedTitle, useSiteLanguage } from "@/components/LanguageProvider";
 
 interface CitizenService {
   id: number;
   title: string;
+  titleAmharic?: string | null;
+  titleOromo?: string | null;
   description: string;
   category: string;
   status: string;
 }
 
 export default function ServicesPage() {
+  const { language } = useSiteLanguage();
   const [services, setServices] = useState<CitizenService[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  /*
-   * Load active citizen services
-   */
   useEffect(() => {
     const loadServices = async () => {
       try {
         setLoading(true);
         setError("");
 
-        const response = await fetch("/api/services");
-
+        const response = await fetch("/api/public/services", { cache: "no-store" });
         const data = await response.json();
 
         if (!response.ok) {
           setError(
-            data.message ||
-              "Unable to load citizen services."
+            data.message || "Unable to load citizen services."
           );
           return;
         }
 
-        /*
-         * Only display ACTIVE services publicly.
-         */
-        const activeServices = (
-          data.services || []
-        ).filter(
+        const activeServices = (data.services || []).filter(
           (service: CitizenService) =>
             service.status === "ACTIVE"
         );
@@ -89,6 +83,7 @@ export default function ServicesPage() {
         <div className="relative z-10 flex h-full items-center">
           <div className="mx-auto w-full max-w-7xl px-6">
             <div className="max-w-3xl text-white">
+
               <div className="mb-5 flex items-center gap-3">
                 <div className="h-[2px] w-12 bg-[#D4A72C]" />
 
@@ -125,6 +120,7 @@ export default function ServicesPage() {
                   Contact Us
                 </Link>
               </div>
+
             </div>
           </div>
         </div>
@@ -187,6 +183,7 @@ export default function ServicesPage() {
                   </svg>
 
                   Loading citizen services...
+
                 </div>
               </div>
             )}
@@ -288,24 +285,42 @@ export default function ServicesPage() {
                   {services.map((service) => (
                     <div
                       key={service.id}
-                      className="group rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#D4A72C] hover:shadow-lg"
+                      className="group flex h-[360px] flex-col rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#D4A72C] hover:shadow-lg"
                     >
 
-                      <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-[#123B5D] text-xl text-white transition duration-300 group-hover:bg-[#D4A72C]">
+                      {/* Service Icon */}
+                      <div className="mb-5 flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#123B5D] text-xl text-white transition duration-300 group-hover:bg-[#D4A72C]">
                         ✓
                       </div>
 
-                      <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#D4A72C]">
+                      {/* Category */}
+                      <p className="mb-2 truncate text-xs font-bold uppercase tracking-wider text-[#D4A72C]">
                         {service.category}
                       </p>
 
-                      <h3 className="text-lg font-bold text-[#123B5D]">
-                        {service.title}
+                      {/* Title */}
+                      <h3 className="line-clamp-2 min-h-[3.5rem] text-lg font-bold leading-snug text-[#123B5D]">
+                        {getLocalizedTitle(service, language)}
                       </h3>
 
-                      <p className="mt-3 text-sm leading-relaxed text-gray-600">
+                      {/* Description */}
+                      <p className="mt-3 line-clamp-3 min-h-[4.5rem] text-sm leading-relaxed text-gray-600">
                         {service.description}
                       </p>
+
+                      {/* View More */}
+                      <div className="mt-auto border-t border-gray-100 pt-4">
+                        <Link
+                          href={`/services/${service.id}`}
+                          className="inline-flex items-center gap-2 text-sm font-bold text-[#D4A72C] transition hover:text-[#123B5D]"
+                        >
+                          View More
+
+                          <span className="transition-transform duration-300 group-hover:translate-x-1">
+                            →
+                          </span>
+                        </Link>
+                      </div>
 
                     </div>
                   ))}
@@ -321,6 +336,7 @@ export default function ServicesPage() {
           <div className="mx-auto max-w-7xl px-6">
 
             <div className="mb-12 text-center">
+
               <div className="mb-4 flex items-center justify-center gap-3">
 
                 <div className="h-[2px] w-10 bg-[#D4A72C]" />
@@ -341,6 +357,7 @@ export default function ServicesPage() {
                 Choose the most convenient way to access
                 government services and information.
               </p>
+
             </div>
 
             <div className="grid gap-8 md:grid-cols-2">

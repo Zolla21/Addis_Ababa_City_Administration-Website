@@ -37,6 +37,8 @@ export type ProjectSumAggregateOutputType = {
 export type ProjectMinAggregateOutputType = {
   id: number | null
   title: string | null
+  titleAmharic: string | null
+  titleOromo: string | null
   description: string | null
   location: string | null
   status: string | null
@@ -49,6 +51,8 @@ export type ProjectMinAggregateOutputType = {
 export type ProjectMaxAggregateOutputType = {
   id: number | null
   title: string | null
+  titleAmharic: string | null
+  titleOromo: string | null
   description: string | null
   location: string | null
   status: string | null
@@ -61,6 +65,8 @@ export type ProjectMaxAggregateOutputType = {
 export type ProjectCountAggregateOutputType = {
   id: number
   title: number
+  titleAmharic: number
+  titleOromo: number
   description: number
   location: number
   status: number
@@ -83,6 +89,8 @@ export type ProjectSumAggregateInputType = {
 export type ProjectMinAggregateInputType = {
   id?: true
   title?: true
+  titleAmharic?: true
+  titleOromo?: true
   description?: true
   location?: true
   status?: true
@@ -95,6 +103,8 @@ export type ProjectMinAggregateInputType = {
 export type ProjectMaxAggregateInputType = {
   id?: true
   title?: true
+  titleAmharic?: true
+  titleOromo?: true
   description?: true
   location?: true
   status?: true
@@ -107,6 +117,8 @@ export type ProjectMaxAggregateInputType = {
 export type ProjectCountAggregateInputType = {
   id?: true
   title?: true
+  titleAmharic?: true
+  titleOromo?: true
   description?: true
   location?: true
   status?: true
@@ -206,6 +218,8 @@ export type ProjectGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type ProjectGroupByOutputType = {
   id: number
   title: string
+  titleAmharic: string | null
+  titleOromo: string | null
   description: string
   location: string
   status: string
@@ -241,6 +255,8 @@ export type ProjectWhereInput = {
   NOT?: Prisma.ProjectWhereInput | Prisma.ProjectWhereInput[]
   id?: Prisma.IntFilter<"Project"> | number
   title?: Prisma.StringFilter<"Project"> | string
+  titleAmharic?: Prisma.StringNullableFilter<"Project"> | string | null
+  titleOromo?: Prisma.StringNullableFilter<"Project"> | string | null
   description?: Prisma.StringFilter<"Project"> | string
   location?: Prisma.StringFilter<"Project"> | string
   status?: Prisma.StringFilter<"Project"> | string
@@ -253,6 +269,8 @@ export type ProjectWhereInput = {
 export type ProjectOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  titleAmharic?: Prisma.SortOrderInput | Prisma.SortOrder
+  titleOromo?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrder
   location?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -268,6 +286,8 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ProjectWhereInput[]
   NOT?: Prisma.ProjectWhereInput | Prisma.ProjectWhereInput[]
   title?: Prisma.StringFilter<"Project"> | string
+  titleAmharic?: Prisma.StringNullableFilter<"Project"> | string | null
+  titleOromo?: Prisma.StringNullableFilter<"Project"> | string | null
   description?: Prisma.StringFilter<"Project"> | string
   location?: Prisma.StringFilter<"Project"> | string
   status?: Prisma.StringFilter<"Project"> | string
@@ -280,6 +300,8 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
 export type ProjectOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  titleAmharic?: Prisma.SortOrderInput | Prisma.SortOrder
+  titleOromo?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrder
   location?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -300,6 +322,8 @@ export type ProjectScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ProjectScalarWhereWithAggregatesInput | Prisma.ProjectScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Project"> | number
   title?: Prisma.StringWithAggregatesFilter<"Project"> | string
+  titleAmharic?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
+  titleOromo?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   description?: Prisma.StringWithAggregatesFilter<"Project"> | string
   location?: Prisma.StringWithAggregatesFilter<"Project"> | string
   status?: Prisma.StringWithAggregatesFilter<"Project"> | string
@@ -311,6 +335,8 @@ export type ProjectScalarWhereWithAggregatesInput = {
 
 export type ProjectCreateInput = {
   title: string
+  titleAmharic?: string | null
+  titleOromo?: string | null
   description: string
   location: string
   status?: string
@@ -323,6 +349,8 @@ export type ProjectCreateInput = {
 export type ProjectUncheckedCreateInput = {
   id?: number
   title: string
+  titleAmharic?: string | null
+  titleOromo?: string | null
   description: string
   location: string
   status?: string
@@ -334,6 +362,8 @@ export type ProjectUncheckedCreateInput = {
 
 export type ProjectUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  titleAmharic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleOromo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -346,6 +376,8 @@ export type ProjectUpdateInput = {
 export type ProjectUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  titleAmharic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleOromo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -358,6 +390,8 @@ export type ProjectUncheckedUpdateInput = {
 export type ProjectCreateManyInput = {
   id?: number
   title: string
+  titleAmharic?: string | null
+  titleOromo?: string | null
   description: string
   location: string
   status?: string
@@ -369,6 +403,8 @@ export type ProjectCreateManyInput = {
 
 export type ProjectUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  titleAmharic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleOromo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -381,6 +417,8 @@ export type ProjectUpdateManyMutationInput = {
 export type ProjectUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  titleAmharic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  titleOromo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
@@ -393,6 +431,8 @@ export type ProjectUncheckedUpdateManyInput = {
 export type ProjectCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  titleAmharic?: Prisma.SortOrder
+  titleOromo?: Prisma.SortOrder
   description?: Prisma.SortOrder
   location?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -409,6 +449,8 @@ export type ProjectAvgOrderByAggregateInput = {
 export type ProjectMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  titleAmharic?: Prisma.SortOrder
+  titleOromo?: Prisma.SortOrder
   description?: Prisma.SortOrder
   location?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -421,6 +463,8 @@ export type ProjectMaxOrderByAggregateInput = {
 export type ProjectMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  titleAmharic?: Prisma.SortOrder
+  titleOromo?: Prisma.SortOrder
   description?: Prisma.SortOrder
   location?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -443,6 +487,8 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
 export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
+  titleAmharic?: boolean
+  titleOromo?: boolean
   description?: boolean
   location?: boolean
   status?: boolean
@@ -455,6 +501,8 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
+  titleAmharic?: boolean
+  titleOromo?: boolean
   description?: boolean
   location?: boolean
   status?: boolean
@@ -467,6 +515,8 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
+  titleAmharic?: boolean
+  titleOromo?: boolean
   description?: boolean
   location?: boolean
   status?: boolean
@@ -479,6 +529,8 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type ProjectSelectScalar = {
   id?: boolean
   title?: boolean
+  titleAmharic?: boolean
+  titleOromo?: boolean
   description?: boolean
   location?: boolean
   status?: boolean
@@ -488,7 +540,7 @@ export type ProjectSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "location" | "status" | "startDate" | "endDate" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "titleAmharic" | "titleOromo" | "description" | "location" | "status" | "startDate" | "endDate" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 
 export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Project"
@@ -496,6 +548,8 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     title: string
+    titleAmharic: string | null
+    titleOromo: string | null
     description: string
     location: string
     status: string
@@ -928,6 +982,8 @@ export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends runtime.
 export interface ProjectFieldRefs {
   readonly id: Prisma.FieldRef<"Project", 'Int'>
   readonly title: Prisma.FieldRef<"Project", 'String'>
+  readonly titleAmharic: Prisma.FieldRef<"Project", 'String'>
+  readonly titleOromo: Prisma.FieldRef<"Project", 'String'>
   readonly description: Prisma.FieldRef<"Project", 'String'>
   readonly location: Prisma.FieldRef<"Project", 'String'>
   readonly status: Prisma.FieldRef<"Project", 'String'>

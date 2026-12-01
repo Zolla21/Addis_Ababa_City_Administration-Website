@@ -99,6 +99,8 @@ export async function POST(
     const body = await request.json();
 
     const title = body.title?.trim();
+    const titleAmharic = body.titleAmharic?.trim() || null;
+    const titleOromo = body.titleOromo?.trim() || null;
     const description =
       body.description?.trim();
     const category = body.category?.trim();
@@ -135,6 +137,8 @@ export async function POST(
       await prisma.citizenService.create({
         data: {
           title,
+          titleAmharic,
+          titleOromo,
           description,
           category,
           status,
@@ -192,6 +196,8 @@ export async function PUT(
     const id = Number(body.id);
 
     const title = body.title?.trim();
+    const titleAmharic = body.titleAmharic?.trim() || null;
+    const titleOromo = body.titleOromo?.trim() || null;
     const description =
       body.description?.trim();
     const category = body.category?.trim();
@@ -260,6 +266,8 @@ export async function PUT(
         },
         data: {
           title,
+          titleAmharic,
+          titleOromo,
           description,
           category,
           status,

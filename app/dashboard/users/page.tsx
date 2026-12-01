@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import DashboardPageHeader from "@/components/DashboardPageHeader";
 
 type UserRole =
   | "SUPER_ADMIN"
@@ -381,33 +382,10 @@ export default function UsersPage() {
 
   return (
     <main className="w-full min-w-0 overflow-x-hidden">
-      {/* Compact Header */}
-      <header className="overflow-hidden rounded-xl bg-gradient-to-br from-[#071F33] via-[#123B5D] to-[#174B73] text-white shadow-md">
-        <div className="h-1 w-full bg-[#D4A72C]" />
-
-        <div className="relative flex items-center justify-between gap-3 px-4 py-3.5">
-          <div className="min-w-0">
-            <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#D4A72C]">
-              Addis Ababa City Administration
-            </p>
-
-            <h1 className="mt-0.5 truncate text-base font-bold sm:text-lg">
-              User Management
-            </h1>
-
-            <p className="mt-0.5 hidden text-[11px] text-white/55 sm:block">
-              Manage administration portal accounts and access.
-            </p>
-          </div>
-
-          <Link
-            href="/dashboard"
-            className="shrink-0 rounded-lg bg-[#D4A72C] px-3 py-2 text-xs font-bold text-[#071F33] transition hover:bg-[#e1b83e]"
-          >
-            Dashboard
-          </Link>
-        </div>
-      </header>
+      <DashboardPageHeader
+        title="User Management"
+        description="Manage administration portal accounts and access."
+      />
 
       <section className="w-full min-w-0 py-5">
         {/* Page Heading */}

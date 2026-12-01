@@ -6,10 +6,13 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { getLocalizedTitle, useSiteLanguage } from "@/components/LanguageProvider";
 
 type NewsItem = {
   id: number;
   title: string;
+  titleAmharic?: string | null;
+  titleOromo?: string | null;
   content: string;
   image?: string | null;
   imageDescription?: string | null;
@@ -21,6 +24,7 @@ type NewsItem = {
 };
 
 export default function MediaPage() {
+  const { language } = useSiteLanguage();
   const [news, setNews] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -312,7 +316,7 @@ export default function MediaPage() {
                           src={item.image}
                           alt={
                             item.imageDescription ||
-                            item.title
+                            getLocalizedTitle(item, language)
                           }
                           fill
                           sizes="(max-width: 1024px) 100vw, 360px"
@@ -353,7 +357,7 @@ export default function MediaPage() {
                       </div>
 
                       <h3 className="mt-4 text-2xl font-bold leading-tight text-[#123B5D]">
-                        {item.title}
+                        {getLocalizedTitle(item, language)}
                       </h3>
 
                       <p className="mt-3 text-sm leading-7 text-gray-600">

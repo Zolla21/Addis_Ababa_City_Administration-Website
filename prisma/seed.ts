@@ -3,26 +3,41 @@ import { prisma } from "../src/lib/prisma";
 import bcrypt from "bcryptjs";
 
 async function main() {
-  const hashedPassword = await bcrypt.hash("Admin@123", 10);
+  const name = process.env.ADMIN_NAME?.trim();
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const password = process.env.ADMIN_PASSWORD;
+  const phone = process.env.ADMIN_PHONE?.trim();
+
+  if (!name || !email || !password) {
+    throw new Error("Set ADMIN_NAME, ADMIN_EMAIL, and ADMIN_PASSWORD in .env before seeding the administrator.");
+  }
+
+  if (password.length < 12) {
+    throw new Error("ADMIN_PASSWORD must be at least 12 characters long.");
+  }
+
+  const hashedPassword = await bcrypt.hash(password, 10);
 
   const admin = await prisma.user.upsert({
     where: {
-      email: "admin@addisababa.gov.et",
+      email,
     },
     update: {
-      name: "System Administrator",
+      name,
       password: hashedPassword,
-      role: "ADMIN",
+      role: "SUPER_ADMIN",
+      ...(phone ? { phone } : {}),
     },
     create: {
-      name: "System Administrator",
-      email: "admin@addisababa.gov.et",
+      name,
+      email,
       password: hashedPassword,
-      role: "ADMIN",
+      role: "SUPER_ADMIN",
+      ...(phone ? { phone } : {}),
     },
   });
 
-  console.log("Administrator created:", admin.email);
+  console.log("Administrator credentials synchronized for:", admin.email);
 }
 
 main()

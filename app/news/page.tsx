@@ -6,10 +6,13 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { getLocalizedTitle, useSiteLanguage } from "@/components/LanguageProvider";
 
 type NewsItem = {
   id: number;
   title: string;
+  titleAmharic?: string | null;
+  titleOromo?: string | null;
   content: string;
   image?: string | null;
   imageDescription?: string | null;
@@ -21,6 +24,7 @@ type NewsItem = {
 };
 
 export default function NewsPage() {
+  const { language } = useSiteLanguage();
   const [news, setNews] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -88,7 +92,7 @@ export default function NewsPage() {
         >
           <Image
             src={item.image}
-            alt={item.imageDescription || item.title}
+            alt={item.imageDescription || getLocalizedTitle(item, language)}
             fill
             className="object-contain transition duration-500"
           />
@@ -381,7 +385,7 @@ export default function NewsPage() {
                     </div>
 
                     <h2 className="text-2xl font-bold leading-tight text-[#123B5D] md:text-3xl">
-                      {news[0].title}
+                      {getLocalizedTitle(news[0], language)}
                     </h2>
 
                     <p className="mt-5 line-clamp-5 text-sm leading-7 text-gray-600 md:text-base">
@@ -455,7 +459,7 @@ export default function NewsPage() {
                           </div>
 
                           <h3 className="line-clamp-2 text-xl font-bold leading-snug text-[#123B5D]">
-                            {item.title}
+                            {getLocalizedTitle(item, language)}
                           </h3>
 
                           <p className="mt-3 line-clamp-4 text-sm leading-6 text-gray-600">

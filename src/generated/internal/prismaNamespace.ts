@@ -1073,6 +1073,8 @@ export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof User
 export const CitizenServiceScalarFieldEnum = {
   id: 'id',
   title: 'title',
+  titleAmharic: 'titleAmharic',
+  titleOromo: 'titleOromo',
   description: 'description',
   category: 'category',
   status: 'status',
@@ -1086,6 +1088,8 @@ export type CitizenServiceScalarFieldEnum = (typeof CitizenServiceScalarFieldEnu
 export const ProjectScalarFieldEnum = {
   id: 'id',
   title: 'title',
+  titleAmharic: 'titleAmharic',
+  titleOromo: 'titleOromo',
   description: 'description',
   location: 'location',
   status: 'status',
@@ -1101,6 +1105,8 @@ export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeo
 export const NewsScalarFieldEnum = {
   id: 'id',
   title: 'title',
+  titleAmharic: 'titleAmharic',
+  titleOromo: 'titleOromo',
   content: 'content',
   image: 'image',
   imageDescription: 'imageDescription',
@@ -1153,10 +1159,21 @@ export type PasswordResetTokenScalarFieldEnum = (typeof PasswordResetTokenScalar
 export const ContactMessageScalarFieldEnum = {
   id: 'id',
   name: 'name',
+  organizationName: 'organizationName',
+  organizationType: 'organizationType',
   email: 'email',
+  phone: 'phone',
+  requestType: 'requestType',
+  service: 'service',
   subject: 'subject',
   message: 'message',
+  priority: 'priority',
+  preferredResponseMethod: 'preferredResponseMethod',
   status: 'status',
+  assignedDepartment: 'assignedDepartment',
+  assignedTo: 'assignedTo',
+  responseMessage: 'responseMessage',
+  respondedAt: 'respondedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

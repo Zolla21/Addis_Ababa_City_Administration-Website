@@ -1,9 +1,9 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getRolePermissions } from "@/lib/permissions";
+import DashboardPageHeader from "@/components/DashboardPageHeader";
 
 type CurrentUser = {
   id: number;
@@ -13,11 +13,10 @@ type CurrentUser = {
 };
 
 const roleLabels: Record<string, string> = {
-  ADMIN: "Super Admin",
-  MANAGER: "Manager",
+  SUPER_ADMIN: "Super Admin",
   PROJECT_MANAGER: "Project Manager",
-  SERVICE_OFFICER: "Service Officer",
   CONTENT_MANAGER: "Content Manager",
+  SERVICE_OFFICER: "Service Officer",
 };
 
 const managementCards = [
@@ -38,6 +37,15 @@ const managementCards = [
     href: "/dashboard/services",
     icon: "⚙",
     label: "Manage Services",
+  },
+  {
+    permission: "service-requests",
+    title: "Service Requests",
+    description:
+      "Review, assign, process, and respond to citizen service requests.",
+    href: "/dashboard/service-requests",
+    icon: "📋",
+    label: "Manage Requests",
   },
   {
     permission: "projects",
@@ -61,7 +69,7 @@ const managementCards = [
     permission: "contact-messages",
     title: "Contact Messages",
     description:
-      "Review and manage messages submitted by citizens through the website.",
+      "Review and manage general messages submitted through the public website.",
     href: "/dashboard/contact-messages",
     icon: "✉",
     label: "View Messages",
@@ -87,10 +95,14 @@ const managementCards = [
 ];
 
 export default function DashboardPage() {
-  const [user, setUser] = useState<CurrentUser | null>(null);
+  const [user, setUser] =
+    useState<CurrentUser | null>(null);
 
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [loading, setLoading] =
+    useState(true);
+
+  const [error, setError] =
+    useState("");
 
   useEffect(() => {
     loadCurrentUser();
@@ -101,21 +113,33 @@ export default function DashboardPage() {
       setLoading(true);
       setError("");
 
-      const response = await fetch("/api/me");
+      const response = await fetch(
+        "/api/me",
+        {
+          cache: "no-store",
+        }
+      );
+
       const data = await response.json();
 
       if (!response.ok) {
         setError(
-          data.message || "Unable to load user information."
+          data.message ||
+            "Unable to load user information."
         );
         return;
       }
 
       setUser(data.user);
     } catch (error) {
-      console.error("LOAD CURRENT USER ERROR:", error);
+      console.error(
+        "LOAD CURRENT USER ERROR:",
+        error
+      );
 
-      setError("Unable to connect to the server.");
+      setError(
+        "Unable to connect to the server."
+      );
     } finally {
       setLoading(false);
     }
@@ -123,26 +147,42 @@ export default function DashboardPage() {
 
   const handleLogout = async () => {
     try {
-      await fetch("/api/logout", {
-        method: "POST",
-      });
+      const response = await fetch(
+        "/api/logout",
+        {
+          method: "POST",
+          cache: "no-store",
+        }
+      );
 
-      window.location.href = "/login";
+      if (!response.ok) {
+        console.error(
+          "Logout request failed."
+        );
+        return;
+      }
+
+      window.location.replace(
+        "/login"
+      );
     } catch (error) {
-      console.error("LOGOUT ERROR:", error);
+      console.error(
+        "LOGOUT ERROR:",
+        error
+      );
     }
   };
 
   if (loading) {
     return (
-      <main className="flex min-h-[65vh] items-center justify-center px-4">
-        <div className="w-full max-w-sm overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+      <main className="flex min-h-[500px] items-center justify-center">
+        <div className="w-full max-w-sm overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
           <div className="h-1 w-full bg-[#D4A72C]" />
 
           <div className="p-7 text-center">
-            <div className="mx-auto mb-4 h-9 w-9 animate-spin rounded-full border-4 border-gray-200 border-t-[#123B5D]" />
+            <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-gray-200 border-t-[#123B5D]" />
 
-            <p className="text-sm font-semibold text-[#123B5D]">
+            <p className="mt-4 text-sm font-semibold text-[#123B5D]">
               Loading dashboard...
             </p>
 
@@ -157,8 +197,8 @@ export default function DashboardPage() {
 
   if (!user) {
     return (
-      <main className="flex min-h-[65vh] items-center justify-center px-4">
-        <div className="w-full max-w-md overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+      <main className="flex min-h-[500px] items-center justify-center">
+        <div className="w-full max-w-md overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
           <div className="h-1 w-full bg-red-500" />
 
           <div className="p-7 text-center">
@@ -171,7 +211,8 @@ export default function DashboardPage() {
             </h1>
 
             <p className="mt-2 text-sm text-red-600">
-              {error || "Authentication required."}
+              {error ||
+                "Authentication required."}
             </p>
 
             <Link
@@ -186,210 +227,146 @@ export default function DashboardPage() {
     );
   }
 
-  const permissions = getRolePermissions(user.role);
+  const permissions =
+    getRolePermissions(user.role);
 
-  const roleLabel = roleLabels[user.role] || user.role;
+  const roleLabel =
+    roleLabels[user.role] ||
+    user.role;
 
-  const visibleCards = managementCards.filter((card) =>
-    permissions.includes(
-      card.permission as Parameters<typeof permissions.includes>[0]
-    )
-  );
+  const visibleCards =
+    managementCards.filter((card) =>
+      permissions.includes(
+        card.permission as Parameters<
+          typeof permissions.includes
+        >[0]
+      )
+    );
 
   return (
-    <main className="w-full min-w-0 space-y-5 overflow-x-hidden">
-      {/* Welcome Header */}
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#071F33] via-[#123B5D] to-[#174B73] shadow-md">
-        <div className="absolute -right-16 -top-20 h-52 w-52 rounded-full border-[32px] border-white/5" />
+    <main className="w-full min-w-0 overflow-x-hidden">
+      <DashboardPageHeader
+        title="Administration Dashboard"
+        description="Manage city services, service requests, contact messages, projects, news, users, and administration operations."
+        showDashboardLink={false}
+        actions={<div className="flex shrink-0 items-center gap-3 rounded-xl border border-white/10 bg-white/10 px-3 py-2.5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#D4A72C] text-sm font-bold text-[#071F33]">
+              {user.name
+                ?.charAt(0)
+                .toUpperCase() || "U"}
+            </div>
 
-        <div className="absolute -bottom-24 right-24 h-40 w-40 rounded-full border-[24px] border-[#D4A72C]/10" />
-
-        <div className="relative z-10 p-5 sm:p-6 lg:p-7">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D4A72C]">
-                Administration Portal
+              <p className="text-[10px] text-white/50">
+                Welcome
               </p>
 
-              <h1 className="mt-1.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-                Welcome, {user.name}
-              </h1>
+              <p className="max-w-[180px] truncate text-sm font-bold text-white">
+                {user.name}
+              </p>
 
-              <p className="mt-2 max-w-2xl text-xs leading-relaxed text-white/65 sm:text-sm">
-                Manage Addis Ababa City Administration services,
-                projects, news, users, and digital operations from one
-                central portal.
+              <p className="text-[10px] font-medium text-[#D4A72C]">
+                {roleLabel}
               </p>
             </div>
+          </div>}
+      />
 
-            <div className="flex shrink-0 items-center gap-3 rounded-xl border border-white/10 bg-white/10 px-3.5 py-3 backdrop-blur-sm">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#D4A72C] text-sm font-bold text-[#071F33]">
-                {user.name?.charAt(0).toUpperCase() || "U"}
-              </div>
+      <section className="py-5">
+        <div className="mb-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#D4A72C]">
+            Administration Overview
+          </p>
 
-              <div className="min-w-0">
-                <p className="text-[10px] text-white/50">
-                  Signed in as
-                </p>
+          <h2 className="mt-1 text-xl font-bold text-[#123B5D]">
+            System at a Glance
+          </h2>
 
-                <p className="truncate text-sm font-bold text-white">
-                  {roleLabel}
-                </p>
-              </div>
-            </div>
-          </div>
+          <p className="mt-1 text-xs text-gray-500 sm:text-sm">
+            Current administration information and
+            operational statistics.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 xl:grid-cols-5">
+          <OverviewCard
+            title="Total Services"
+            value="24"
+            description="Available citizen services"
+            icon="⚙"
+            iconClass="bg-[#123B5D] text-white"
+          />
+
+          <OverviewCard
+            title="Service Requests"
+            value="128"
+            description="Citizen service requests"
+            icon="📋"
+            iconClass="bg-[#D4A72C] text-[#071F33]"
+          />
+
+          <OverviewCard
+            title="Contact Messages"
+            value="46"
+            description="General website messages"
+            icon="✉"
+            iconClass="bg-[#123B5D] text-white"
+          />
+
+          <OverviewCard
+            title="Projects"
+            value="18"
+            description="Active development projects"
+            icon="📁"
+            iconClass="bg-[#D4A72C] text-[#071F33]"
+          />
+
+          <OverviewCard
+            title="News"
+            value="36"
+            description="Published news articles"
+            icon="📰"
+            iconClass="bg-[#123B5D] text-white"
+          />
         </div>
       </section>
 
-      {/* Overview */}
-      <section>
-        <div className="mb-3 flex items-end justify-between gap-3">
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D4A72C]">
-              Overview
-            </p>
-
-            <h2 className="mt-0.5 text-lg font-bold text-[#123B5D]">
-              Administration at a Glance
-            </h2>
-          </div>
-
-          <span className="hidden text-[11px] text-gray-400 sm:block">
-            Current system overview
-          </span>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-          {/* Services */}
-          <div className="group rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <p className="text-xs font-medium text-gray-500">
-                  Total Services
-                </p>
-
-                <p className="mt-1 text-2xl font-extrabold text-[#123B5D]">
-                  24
-                </p>
-              </div>
-
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#123B5D] text-base text-white">
-                ⚙
-              </div>
-            </div>
-
-            <p className="mt-3 text-[10px] font-medium text-gray-400">
-              Available citizen services
-            </p>
-          </div>
-
-          {/* Citizens */}
-          <div className="group rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <p className="text-xs font-medium text-gray-500">
-                  Citizens
-                </p>
-
-                <p className="mt-1 text-2xl font-extrabold text-[#123B5D]">
-                  12,540
-                </p>
-              </div>
-
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#D4A72C] text-base">
-                👥
-              </div>
-            </div>
-
-            <p className="mt-3 text-[10px] font-medium text-gray-400">
-              Registered citizens
-            </p>
-          </div>
-
-          {/* Projects */}
-          <div className="group rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <p className="text-xs font-medium text-gray-500">
-                  Projects
-                </p>
-
-                <p className="mt-1 text-2xl font-extrabold text-[#123B5D]">
-                  18
-                </p>
-              </div>
-
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#123B5D] text-base text-white">
-                📁
-              </div>
-            </div>
-
-            <p className="mt-3 text-[10px] font-medium text-gray-400">
-              Active development projects
-            </p>
-          </div>
-
-          {/* News */}
-          <div className="group rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <p className="text-xs font-medium text-gray-500">
-                  News
-                </p>
-
-                <p className="mt-1 text-2xl font-extrabold text-[#123B5D]">
-                  36
-                </p>
-              </div>
-
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#D4A72C] text-base">
-                📰
-              </div>
-            </div>
-
-            <p className="mt-3 text-[10px] font-medium text-gray-400">
-              Published news articles
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Quick Actions */}
-      <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+      <section className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
         <div className="h-1 w-full bg-[#D4A72C]" />
 
         <div className="p-4 sm:p-5">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D4A72C]">
-                Quick Actions
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#D4A72C]">
+                Quick Access
               </p>
 
-              <h2 className="mt-0.5 text-lg font-bold text-[#123B5D]">
+              <h2 className="mt-1 text-lg font-bold text-[#123B5D]">
                 Administration Management
               </h2>
 
-              <p className="mt-1 text-xs text-gray-500">
-                Select a module to manage its information and operations.
+              <p className="mt-1 text-xs text-gray-500 sm:text-sm">
+                Select a module to manage its information
+                and operations.
               </p>
             </div>
 
             <Link
               href="/"
-              className="text-xs font-semibold text-[#123B5D] transition hover:text-[#D4A72C]"
+              className="shrink-0 text-xs font-semibold text-[#123B5D] transition hover:text-[#D4A72C]"
             >
               View Public Website →
             </Link>
           </div>
 
-          <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {visibleCards.map((card) => (
               <div
                 key={card.href}
-                className="group flex min-w-0 flex-col rounded-xl border border-gray-200 bg-[#F8FAFB] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-[#D4A72C]/50 hover:bg-white hover:shadow-md"
+                className="group flex min-w-0 flex-col rounded-xl border border-gray-200 bg-[#F8FAFB] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-[#D4A72C]/60 hover:bg-white hover:shadow-md"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#123B5D] text-base text-white transition group-hover:bg-[#D4A72C] group-hover:text-[#071F33]">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#123B5D] text-base text-white transition group-hover:bg-[#D4A72C] group-hover:text-[#071F33]">
                     {card.icon}
                   </div>
 
@@ -411,40 +388,46 @@ export default function DashboardPage() {
                   className="mt-4 inline-flex w-fit items-center rounded-lg bg-[#123B5D] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#D4A72C] hover:text-[#071F33]"
                 >
                   {card.label}
-                  <span className="ml-1.5">→</span>
+
+                  <span className="ml-1.5">
+                    →
+                  </span>
                 </Link>
               </div>
             ))}
           </div>
 
           {visibleCards.length === 0 && (
-            <div className="mt-4 rounded-xl border border-dashed border-gray-300 bg-gray-50 p-7 text-center">
-              <p className="text-sm font-semibold text-gray-700">
+            <div className="mt-5 rounded-xl border border-dashed border-gray-300 bg-gray-50 p-7 text-center">
+              <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-gray-100 text-lg">
+                🔒
+              </div>
+
+              <p className="mt-3 text-sm font-semibold text-gray-700">
                 No management modules are available.
               </p>
 
               <p className="mt-1 text-xs text-gray-500">
-                Please contact an administrator if you need additional access.
+                Please contact an administrator if you
+                need additional access.
               </p>
             </div>
           )}
         </div>
       </section>
 
-      {/* Account + Security */}
-      <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        {/* Account Information */}
-        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm lg:col-span-2">
+      <section className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm lg:col-span-2">
           <div className="h-1 w-full bg-[#D4A72C]" />
 
           <div className="p-4 sm:p-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#123B5D] text-sm text-white">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#123B5D] text-sm text-white">
                 👤
               </div>
 
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#D4A72C]">
+                <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#D4A72C]">
                   Account
                 </p>
 
@@ -454,76 +437,61 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="rounded-lg bg-[#F4F7F9] p-3">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
-                  Full Name
-                </p>
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <AccountItem
+                label="Full Name"
+                value={user.name}
+              />
 
-                <p className="mt-1 text-sm font-semibold text-gray-800">
-                  {user.name}
-                </p>
-              </div>
+              <AccountItem
+                label="Email Address"
+                value={user.email}
+              />
 
-              <div className="rounded-lg bg-[#F4F7F9] p-3">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
-                  Email Address
-                </p>
+              <AccountItem
+                label="Role"
+                value={roleLabel}
+                valueClass="text-[#123B5D]"
+              />
 
-                <p className="mt-1 break-all text-sm font-semibold text-gray-800">
-                  {user.email}
-                </p>
-              </div>
-
-              <div className="rounded-lg bg-[#F4F7F9] p-3">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
-                  Role
-                </p>
-
-                <p className="mt-1 text-sm font-semibold text-[#123B5D]">
-                  {roleLabel}
-                </p>
-              </div>
-
-              <div className="rounded-lg bg-[#F4F7F9] p-3">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
-                  Access Level
-                </p>
-
-                <p className="mt-1 text-sm font-semibold text-[#123B5D]">
-                  {permissions.length} Module
-                  {permissions.length === 1 ? "" : "s"}
-                </p>
-              </div>
+              <AccountItem
+                label="Access Level"
+                value={`${permissions.length} Module${
+                  permissions.length === 1
+                    ? ""
+                    : "s"
+                }`}
+                valueClass="text-[#123B5D]"
+              />
             </div>
           </div>
         </div>
 
-        {/* Security */}
-        <div className="overflow-hidden rounded-2xl bg-[#123B5D] text-white shadow-sm">
+        <div className="overflow-hidden rounded-xl bg-[#123B5D] text-white shadow-sm">
           <div className="h-1 w-full bg-[#D4A72C]" />
 
           <div className="p-4 sm:p-5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#D4A72C] text-base text-[#071F33]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D4A72C] text-base text-[#071F33]">
               🔐
             </div>
 
-            <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-[#D4A72C]">
+            <p className="mt-4 text-[9px] font-bold uppercase tracking-[0.18em] text-[#D4A72C]">
               Security
             </p>
 
-            <h2 className="mt-0.5 text-lg font-bold">
+            <h2 className="mt-1 text-lg font-bold">
               Secure Administration
             </h2>
 
             <p className="mt-2 text-xs leading-relaxed text-white/65">
-              You are accessing a protected administration environment.
-              Keep your credentials private and sign out when finished.
+              You are accessing a protected administration
+              environment. Keep your credentials private
+              and sign out when finished.
             </p>
 
             <button
               onClick={handleLogout}
-              className="mt-4 w-full rounded-lg border border-white/15 bg-white/10 px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-[#D4A72C] hover:text-[#071F33]"
+              className="mt-5 w-full rounded-lg border border-white/15 bg-white/10 px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-[#D4A72C] hover:text-[#071F33]"
             >
               Sign Out Securely
             </button>
@@ -531,13 +499,76 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <div className="border-t border-gray-200 pb-2 pt-4 text-center">
+      <footer className="mt-5 border-t border-gray-200 py-4 text-center">
         <p className="text-[10px] text-gray-400">
-          Addis Ababa City Administration • Administration Portal • 2026
+          Addis Ababa City Administration •
+          Administration Portal • 2026
         </p>
-      </div>
+      </footer>
     </main>
   );
 }
 
+function OverviewCard({
+  title,
+  value,
+  description,
+  icon,
+  iconClass,
+}: {
+  title: string;
+  value: string;
+  description: string;
+  icon: string;
+  iconClass: string;
+}) {
+  return (
+    <div className="group rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+      <div className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <p className="text-xs font-medium text-gray-500">
+            {title}
+          </p>
+
+          <p className="mt-1 text-2xl font-extrabold text-[#123B5D]">
+            {value}
+          </p>
+        </div>
+
+        <div
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-base ${iconClass}`}
+        >
+          {icon}
+        </div>
+      </div>
+
+      <p className="mt-3 text-[10px] font-medium text-gray-400">
+        {description}
+      </p>
+    </div>
+  );
+}
+
+function AccountItem({
+  label,
+  value,
+  valueClass = "text-gray-800",
+}: {
+  label: string;
+  value: string;
+  valueClass?: string;
+}) {
+  return (
+    <div className="rounded-lg bg-[#F4F7F9] p-3">
+      <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
+        {label}
+      </p>
+
+      <p
+        className={`mt-1 break-words text-sm font-semibold ${valueClass}`}
+      >
+        {value}
+      </p>
+    </div>
+  );
+}
