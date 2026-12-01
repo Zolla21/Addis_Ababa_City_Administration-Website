@@ -71,6 +71,145 @@ The main objectives of the platform are to:
 
 ---
 
+
+# Main project structure
+
+```text
+app/
+├── about/                 Institutional information pages
+├── api/                   Route handlers for public and staff APIs
+├── contact/               Contact and citizen request pages
+├── dashboard/             Staff dashboard and management pages
+├── login/                 Staff sign-in
+├── news/                  News, events, media, and announcements
+├── notice/                Notices, tenders, and vacancies
+├── request-service/       Citizen service request flow
+└── services/              Service directory and service details
+components/                Shared React interface components
+lib/                       Authentication, permissions, and helpers
+prisma/                    Database schema, migrations, and admin seed
+src/lib/prisma.ts          Prisma/PostgreSQL client setup
+```
+
+## Request and data flow
+
+### Public content and citizen requests
+
+1. A visitor opens a public page or searches for content.
+2. The page renders through the Next.js App Router and shared React components.
+3. When data is needed, the client calls a public API route handler.
+4. The handler queries or updates PostgreSQL through Prisma and returns JSON to the page.
+5. Contact and service request submissions are validated and saved as managed records for staff follow-up.
+
+### Staff sign-in and dashboard operations
+
+1. Staff submit their email and password to `POST /api/login`.
+2. The server looks up the account, checks that it is active, and verifies the password with bcrypt.
+3. On success, the server creates a database session and sets an eight-hour, HttpOnly `city_admin_session` cookie.
+4. Protected API routes resolve the session with `getSessionUser()` and check permissions where required.
+5. Dashboard pages call management API routes; route handlers apply authorization and use Prisma to read or update PostgreSQL.
+6. Logging out removes the server-side session and clears the cookie. Expired or inactive sessions are rejected.
+
+The current roles are `SUPER_ADMIN`, `PROJECT_MANAGER`, `CONTENT_MANAGER`, and `SERVICE_OFFICER`. Permission assignments are defined in `lib/permissions.ts` and enforced by the relevant API handlers.
+
+## Data model
+
+The Prisma schema defines these main records:
+
+- `User`, `Session`, and `PasswordResetToken` for staff accounts and authentication.
+- `CitizenService`, `Project`, and `News` for public-facing services, projects, and published content. News and content titles support English, Amharic, and Oromo fields.
+- `Report` for report records and status tracking.
+- `ContactMessage` for general inquiries and citizen requests, including request type, priority, response details, and assignment metadata.
+
+Schema changes are tracked as SQL migrations under `prisma/migrations/`.
+
+---
+
+# 🔎 Business Analysis Perspective
+
+This project demonstrates the connection between **business requirements and software implementation**.
+
+## Stakeholders
+
+Potential stakeholder groups include:
+
+• Citizens
+
+• City Administration Staff
+
+• Department Administrators
+
+• System Administrators
+
+• Service Users
+
+• Project Management Teams
+
+• Institutional Management
+
+## Business Requirements
+
+The platform addresses requirements such as:
+
+• Providing public information
+
+• Presenting institutional services
+
+• Managing organizational content
+
+• Supporting citizen communication
+
+• Managing projects
+
+• Presenting reports
+
+• Managing administrative users
+
+• Maintaining system configuration
+
+## Functional Requirements
+
+The platform includes functionality for:
+
+• User authentication
+
+• Administrative dashboard
+
+• User management
+
+• Project management
+
+• Reports
+
+• Contact functionality
+
+• System settings
+
+• Public information presentation
+
+• Service information
+
+## Non-Functional Requirements
+
+The system emphasizes:
+
+• Usability
+
+• Responsive design
+
+• Maintainability
+
+• Scalability
+
+• Performance
+
+• Data consistency
+
+• Structured navigation
+
+• Security awareness
+
+
 # 🔎 Business Analysis Perspective
 
 This project demonstrates the connection between **business requirements and software implementation**.
